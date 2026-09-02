@@ -71,3 +71,24 @@ export function useRecipeImage(recipe: Ref<Recipe | null>): { imageSrc: Ref<stri
 export function releaseRecipeImage(recipeId: string): void {
   revokeFor(recipeId)
 }
+
+/**
+ * Resolves a single recipe's image to a renderable URL using the shared object
+ * URL cache. Inline demo art resolves synchronously; stored uploads load the
+ * blob from IndexedDB asynchronously. Returns null when there is no image.
+ */
+export async function resolveRecipeImageUrl(
+  recipe: Recipe,
+  loadBlob: (recipeId: string) => Promise<Blob | null>,
+): Promise<string | null> {
+  const image = recipe.image
+  if (!image) return null
+  if (image.kind === 'inline') return image.dataUrl
+  const cached = objectUrlCache.get(recipe.id)
+  if (cached) return cached
+  const blob = await loadBlob(recipe.id)
+  if (!blob) return null
+  const url = URL.createObjectURL(blob)
+  objectUrlCache.set(recipe.id, url)
+  return url
+}

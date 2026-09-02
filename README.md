@@ -2,7 +2,7 @@
 
 A client-side digital cookbook and recipe management web application built with Vue 3 and Tailwind CSS. Features a Pinterest-style staggered masonry feed, client-side image storage using IndexedDB, dynamic recipe scaling, and dual theme support.
 
-Live Demo: [http://example.com](http://example.com)
+Live Demo: [recipe-book-maker.vercel.app](recipe-book-maker.vercel.app)
 
 ---
 

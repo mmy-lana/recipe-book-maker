@@ -71,7 +71,7 @@ function moveDown(index: number): void {
         :key="ingredient.id"
         class="rounded-xl border border-stone-200 bg-white p-3 shadow-sm dark:border-zinc-700/70 dark:bg-zinc-800"
       >
-        <div class="grid gap-2 sm:grid-cols-[80px_90px_1fr_auto] sm:items-center">
+        <div class="grid gap-2 sm:grid-cols-[68px_78px_1fr_auto] sm:items-center">
           <label :for="`ingredient-amount-${index}`" class="w-full">
             <span class="sr-only">Amount for ingredient {{ index + 1 }}</span>
             <input

@@ -111,8 +111,14 @@ const allowedSuggestions = computed(() =>
           type="text"
           autocomplete="off"
           :disabled="atLimit"
-          :placeholder="atLimit ? `Maximum ${props.max} tags` : 'Add a tag, then press Enter…'"
-          class="min-h-9 min-w-32 flex-1 border-0 bg-transparent px-2 py-1 text-sm text-stone-900 placeholder:text-stone-400 focus:outline-none dark:text-zinc-100 dark:placeholder:text-zinc-500"
+          :placeholder="
+            atLimit
+              ? `Max ${props.max} tags`
+              : props.modelValue.length > 0
+                ? 'Add tag…'
+                : 'Add a tag, then press Enter…'
+          "
+          class="min-h-9 min-w-24 flex-1 border-0 bg-transparent px-2 py-1 text-sm text-stone-900 placeholder:text-stone-400 focus:outline-none dark:text-zinc-100 dark:placeholder:text-zinc-500"
           @input="onInput"
           @keydown="onKeydown"
           @blur="commitValue(inputValue)"

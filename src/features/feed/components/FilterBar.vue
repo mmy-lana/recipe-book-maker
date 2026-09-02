@@ -81,7 +81,7 @@ const activeFilterCount = computed(
             :class="tagsOpen ? 'rotate-180' : ''"
           />
         </button>
-        <div v-if="tagsOpen" id="tag-filters" class="pt-2 lg:absolute lg:z-20 lg:pt-2">
+        <div v-if="tagsOpen" id="tag-filters" class="pt-2">
           <div class="rounded-2xl border border-stone-200 bg-white/95 p-3 shadow-card dark:border-zinc-700/70 dark:bg-zinc-800/95">
             <TagFilter
               :tags="props.availableTags"

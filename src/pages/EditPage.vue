@@ -6,7 +6,6 @@ import { useRecipeStore } from '@/features/persistence/recipeStore'
 import { useUiStore } from '@/features/persistence/uiStore'
 import { useRecipeForm } from '@/features/creator/composables/useRecipeForm'
 import type { RecipeDraft } from '@/types/recipe'
-import ToastHost from '@/components/molecules/ToastHost.vue'
 
 const recipeStore = useRecipeStore()
 const uiStore = useUiStore()
@@ -15,7 +14,7 @@ const router = useRouter()
 
 const recipeId = computed(() => String(route.params.id ?? ''))
 
-const { existingRecipe, submitLabel, save } = useRecipeForm({
+const { existingRecipe, submitLabel, save, markDirty } = useRecipeForm({
   mode: 'edit',
   recipeId: recipeId.value,
   onSaved: () => {
@@ -46,12 +45,9 @@ async function handleSave(draft: RecipeDraft): Promise<void> {
         :submit-label="submitLabel"
         :tag-suggestions="recipeStore.allTags.map((entry) => entry.tag)"
         @save="handleSave"
+        @dirty-change="(isDirty) => markDirty()"
         @cancel="router.push({ name: 'feed' })"
       />
     </template>
-    <ToastHost
-      :toasts="uiStore.toasts"
-      @dismiss="(id) => uiStore.dismissToast(id)"
-    />
   </div>
 </template>

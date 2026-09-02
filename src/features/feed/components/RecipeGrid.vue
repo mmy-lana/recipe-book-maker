@@ -23,7 +23,7 @@ function staggerDelay(index: number): Record<string, string> {
   <TransitionGroup
     name="grid-item"
     tag="div"
-    class="columns-1 gap-4 sm:columns-2 md:columns-3 lg:columns-4 md:gap-6"
+    class="rbm-masonry columns-1 gap-4 sm:columns-2 md:columns-3 lg:columns-4 md:gap-6"
   >
     <RecipeCard
       v-for="(recipe, index) in props.recipes"

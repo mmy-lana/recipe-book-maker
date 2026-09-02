@@ -8,7 +8,7 @@ import type { RecipeDraft } from '@/types/recipe'
 const recipeStore = useRecipeStore()
 const router = useRouter()
 
-const { submitLabel, save } = useRecipeForm({
+const { submitLabel, save, markDirty } = useRecipeForm({
   mode: 'create',
   onSaved: (id) => {
     void router.replace({ name: 'edit', params: { id } })
@@ -29,6 +29,7 @@ async function handleSave(draft: RecipeDraft): Promise<void> {
       :submit-label="submitLabel"
       :tag-suggestions="recipeStore.allTags.map((entry) => entry.tag)"
       @save="handleSave"
+      @dirty-change="(isDirty) => markDirty()"
       @cancel="router.push({ name: 'feed' })"
     />
   </div>

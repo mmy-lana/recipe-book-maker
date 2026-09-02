@@ -20,8 +20,6 @@ import RecipeGrid from '@/features/feed/components/RecipeGrid.vue'
 import RecipeLightbox from '@/features/detail/components/RecipeLightbox.vue'
 import SkeletonCard from '@/components/molecules/SkeletonCard.vue'
 import EmptyState from '@/components/molecules/EmptyState.vue'
-import ConfirmDialog from '@/components/molecules/ConfirmDialog.vue'
-import ToastHost from '@/components/molecules/ToastHost.vue'
 
 useFilterUrlSync()
 
@@ -181,6 +179,12 @@ function loadDemoRecipes(): void {
 }
 
 function printRecipe(): void {
+  document.body.classList.add('print-recipe')
+  const after = () => {
+    document.body.classList.remove('print-recipe')
+    window.removeEventListener('afterprint', after)
+  }
+  window.addEventListener('afterprint', after)
   window.print()
 }
 
@@ -189,7 +193,7 @@ const hasAnyRecipes = computed(() => recipeStore.recipes.length > 0)
 
 <template>
   <div class="mx-auto max-w-7xl px-3 py-6 sm:px-4 md:px-6">
-    <div class="flex flex-col gap-4">
+    <div class="flex flex-col gap-4" data-print="hide">
       <div class="flex items-end justify-between gap-3">
         <div>
           <h1 class="font-display text-2xl text-stone-900 sm:text-3xl dark:text-zinc-100">
@@ -274,17 +278,6 @@ const hasAnyRecipes = computed(() => recipeStore.recipes.length > 0)
       @edit="goEdit(activeRecipeRef)"
       @delete="requestDelete(activeRecipeRef)"
       @print="printRecipe"
-    />
-
-    <ConfirmDialog
-      :request="uiStore.confirmRequest"
-      @confirm="uiStore.resolveConfirm(true)"
-      @cancel="uiStore.resolveConfirm(false)"
-    />
-
-    <ToastHost
-      :toasts="uiStore.toasts"
-      @dismiss="(id) => uiStore.dismissToast(id)"
     />
   </div>
 </template>

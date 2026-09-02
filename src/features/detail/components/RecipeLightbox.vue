@@ -57,7 +57,7 @@ function onBackdropClick(event: MouseEvent): void {
         role="dialog"
         aria-modal="true"
         aria-labelledby="recipe-lightbox-title"
-        class="relative flex h-full w-full flex-col overflow-hidden bg-white shadow-card motion-safe:animate-scale-in dark:bg-zinc-900 dark:shadow-card-dark md:h-auto md:max-h-[88svh] md:max-w-2xl md:rounded-3xl lg:max-w-5xl"
+        class="print-article relative flex h-full w-full flex-col overflow-hidden bg-white shadow-card motion-safe:animate-scale-in dark:bg-zinc-900 dark:shadow-card-dark md:h-auto md:max-h-[88svh] md:max-w-2xl md:rounded-3xl lg:max-w-5xl"
       >
         <!-- Sticky top bar -->
         <header class="sticky top-0 z-20 flex items-center gap-1 border-b border-stone-200 bg-white/95 px-2 py-1 backdrop-blur dark:border-zinc-800 dark:bg-zinc-900/95">
@@ -89,7 +89,7 @@ function onBackdropClick(event: MouseEvent): void {
 
         <!-- Scrollable body -->
         <div
-          class="flex-1 overflow-y-auto overscroll-contain pb-[env(safe-area-inset-bottom)] lg:grid lg:grid-cols-5 lg:overflow-hidden lg:pb-0"
+          class="print-scroll flex-1 overflow-y-auto overscroll-contain pb-[env(safe-area-inset-bottom)] lg:grid lg:grid-cols-5 lg:overflow-hidden lg:pb-0"
         >
           <!-- Photo column -->
           <div
@@ -156,7 +156,7 @@ function onBackdropClick(event: MouseEvent): void {
               >
                 Directions
               </h3>
-              <ol class="mt-3 space-y-3.5">
+              <ol class="print-steps mt-3 space-y-3.5">
                 <li
                   v-for="(step, index) in props.recipe.steps"
                   :key="step.id"

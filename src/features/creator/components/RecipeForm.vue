@@ -21,7 +21,17 @@ const props = defineProps<{
 const emit = defineEmits<{
   save: [draft: RecipeDraft]
   cancel: []
+  dirtyChange: [isDirty: boolean]
 }>()
+
+let touched = false
+
+function touch(): void {
+  if (!touched) {
+    touched = true
+    emit('dirtyChange', true)
+  }
+}
 
 function newIngredient(): Ingredient {
   return { id: createId(), amount: null, unit: '', name: '' }
@@ -79,6 +89,7 @@ function revokeActiveUrl(): void {
 }
 
 function onImageFile(file: File): void {
+  touch()
   revokeActiveUrl()
   activeObjectUrl = URL.createObjectURL(file)
   previewUrl.value = activeObjectUrl
@@ -95,6 +106,7 @@ function onImageFile(file: File): void {
 }
 
 function removeImage(): void {
+  touch()
   revokeActiveUrl()
   previewUrl.value = null
   draft.value.image = undefined
@@ -163,39 +175,81 @@ function handleSubmit(): void {
 // --- Ingredients & steps ----------------------------------------------------
 
 function addIngredient(): void {
+  touch()
   draft.value.ingredients.push(newIngredient())
 }
 
 function removeIngredient(index: number): void {
+  touch()
   draft.value.ingredients.splice(index, 1)
 }
 
 function moveIngredient(index: number, direction: -1 | 1): void {
   const target = index + direction
   if (target < 0 || target >= draft.value.ingredients.length) return
+  touch()
   const next = [...draft.value.ingredients]
   ;[next[index], next[target]] = [next[target], next[index]]
   draft.value.ingredients = next
 }
 
 function addStep(): void {
+  touch()
   draft.value.steps.push(newStep())
 }
 
 function removeStep(index: number): void {
+  touch()
   draft.value.steps.splice(index, 1)
 }
 
 function moveStep(index: number, direction: -1 | 1): void {
   const target = index + direction
   if (target < 0 || target >= draft.value.steps.length) return
+  touch()
   const next = [...draft.value.steps]
   ;[next[index], next[target]] = [next[target], next[index]]
   draft.value.steps = next
 }
 
 function setBasicField(key: 'cookTimeMinutes' | 'servings', value: string): void {
+  touch()
   draft.value[key] = value
+}
+
+function onTitleChange(value: string): void {
+  touch()
+  draft.value.title = value
+}
+
+function onDescriptionChange(value: string): void {
+  touch()
+  draft.value.description = value
+}
+
+function onCategoryChange(value: RecipeDraft['category']): void {
+  touch()
+  draft.value.category = value
+}
+
+function onDifficultyChange(value: RecipeDraft['difficulty']): void {
+  touch()
+  draft.value.difficulty = value
+}
+
+function onTagsChange(value: string[]): void {
+  touch()
+  draft.value.tags = value
+}
+
+function onIngredientsChange(value: Ingredient[]): void {
+  touch()
+  draft.value.ingredients = value
+}
+
+function onStepsChange(value: RecipeStep[]): void {
+  touch()
+  draft.value.steps = value
 }
 </script>
 
@@ -225,7 +279,7 @@ function setBasicField(key: 'cookTimeMinutes' | 'servings', value: string): void
             placeholder="e.g. Golden Morning Pancakes"
             maxlength="80"
             autocomplete="off"
-            @update:model-value="(value) => (draft.title = value)"
+            @update:model-value="onTitleChange"
           />
           <BaseTextarea
             id="recipe-description"
@@ -234,7 +288,7 @@ function setBasicField(key: 'cookTimeMinutes' | 'servings', value: string): void
             placeholder="A short, mouth-watering summary…"
             :rows="3"
             autocomplete="off"
-            @update:model-value="(value) => (draft.description = value)"
+            @update:model-value="onDescriptionChange"
           />
           <div class="grid grid-cols-2 gap-3">
             <BaseInput
@@ -270,16 +324,16 @@ function setBasicField(key: 'cookTimeMinutes' | 'servings', value: string): void
           </div>
           <CategoryPicker
             :model-value="draft.category"
-            @update:model-value="(value) => (draft.category = value)"
+            @update:model-value="onCategoryChange"
           />
           <DifficultyPicker
             :model-value="draft.difficulty"
-            @update:model-value="(value) => (draft.difficulty = value)"
+            @update:model-value="onDifficultyChange"
           />
           <TagEditor
             :model-value="draft.tags"
             :suggestions="props.tagSuggestions"
-            @update:model-value="(value) => (draft.tags = value)"
+            @update:model-value="onTagsChange"
           />
         </div>
       </div>
@@ -296,7 +350,7 @@ function setBasicField(key: 'cookTimeMinutes' | 'servings', value: string): void
           </p>
           <IngredientRows
             :ingredients="draft.ingredients"
-            @update:ingredients="(value) => (draft.ingredients = value)"
+            @update:ingredients="onIngredientsChange"
             @add="addIngredient"
             @remove="removeIngredient"
             @move="moveIngredient"
@@ -312,7 +366,7 @@ function setBasicField(key: 'cookTimeMinutes' | 'servings', value: string): void
           </p>
           <StepList
             :steps="draft.steps"
-            @update:steps="(value) => (draft.steps = value)"
+            @update:steps="onStepsChange"
             @add="addStep"
             @remove="removeStep"
             @move="moveStep"

@@ -43,7 +43,7 @@ function amountText(ingredient: Ingredient): string {
 </script>
 
 <template>
-  <section aria-label="Ingredients checklist" class="min-w-0">
+  <section aria-label="Ingredients checklist" class="print-checklist min-w-0">
     <div class="flex items-center justify-between gap-3">
       <h3 class="font-display text-lg text-stone-900 dark:text-zinc-100">
         Ingredients

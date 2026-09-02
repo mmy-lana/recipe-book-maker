@@ -58,6 +58,12 @@ function handleImportFile(file: File): void {
 }
 
 function handlePrintBook(): void {
+  document.body.classList.add('print-book')
+  const after = () => {
+    document.body.classList.remove('print-book')
+    window.removeEventListener('afterprint', after)
+  }
+  window.addEventListener('afterprint', after)
   window.print()
 }
 </script>

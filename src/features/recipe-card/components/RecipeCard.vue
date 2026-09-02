@@ -32,14 +32,14 @@ const visibleTags = computed(() => props.recipe.tags.slice(0, 3))
 </script>
 
 <template>
-  <article class="group relative mb-4 break-inside-avoid md:mb-6">
+  <article class="rbm-card group relative mb-4 break-inside-avoid md:mb-6">
     <button
       type="button"
       class="block w-full min-w-0 rounded-card text-left focus-visible:outline-none"
       @click="$emit('open')"
     >
       <div
-        class="relative w-full overflow-hidden rounded-card bg-stone-100 dark:bg-zinc-800"
+        class="rbm-card-img relative w-full overflow-hidden rounded-card bg-stone-100 dark:bg-zinc-800"
         :style="coverAspectStyle"
       >
         <!-- Resolved image -->
@@ -99,7 +99,7 @@ const visibleTags = computed(() => props.recipe.tags.slice(0, 3))
 
     <!-- Desktop hover / keyboard overlay (hidden from coarse pointers) -->
     <div
-      class="pointer-events-none absolute inset-x-0 top-0 z-10 overflow-hidden rounded-card opacity-0 transition-opacity duration-150 group-hover:pointer-events-auto group-hover:opacity-100 group-focus-within:pointer-events-auto group-focus-within:opacity-100 [@media(hover:none)]:hidden"
+      class="rbm-card-overlay pointer-events-none absolute inset-x-0 top-0 z-10 overflow-hidden rounded-card opacity-0 transition-opacity duration-150 group-hover:pointer-events-auto group-hover:opacity-100 group-focus-within:pointer-events-auto group-focus-within:opacity-100 [@media(hover:none)]:hidden"
       :style="coverAspectStyle"
       data-print="hide"
     >
@@ -149,7 +149,7 @@ const visibleTags = computed(() => props.recipe.tags.slice(0, 3))
 
     <!-- Touch fallback action row (coarse pointers / touch) -->
     <div
-      class="hidden items-center justify-end gap-0.5 px-0.5 pb-0.5 [@media(hover:none)]:flex"
+      class="rbm-card-actions hidden items-center justify-end gap-0.5 px-0.5 pb-0.5 [@media(hover:none)]:flex"
       data-print="hide"
     >
       <BaseIconButton

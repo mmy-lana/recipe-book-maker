@@ -50,3 +50,106 @@
     transition-duration: 0.01ms !important;
   }
 }
+
+/* ---------------------------------------------------------------------------
+ * Print-to-PDF
+ * Two modes: single-recipe card (lightbox "Print Recipe") and whole-book
+ * (feed "Print Book"). Dark mode is stripped via usePrintMode before print.
+ * ------------------------------------------------------------------------- */
+@page {
+  margin: 14mm;
+}
+
+@media print {
+  html {
+    color-scheme: light;
+  }
+
+  /* Hide interactive chrome and transient UI in every print mode. */
+  header,
+  .toast-host,
+  [data-print='hide'] {
+    display: none !important;
+  }
+
+  /* --- Whole-book mode: each filtered card becomes a simple article. -------- */
+  .print-book .rbm-masonry {
+    columns: 1 !important;
+    column-count: 1 !important;
+    display: block !important;
+  }
+
+  .print-book .rbm-card {
+    break-after: page;
+    break-inside: auto;
+    page-break-after: always;
+    box-shadow: none;
+    border: 1px solid #d6d3d1;
+    border-radius: 0;
+    margin: 0 0 10mm;
+  }
+
+  .print-book .rbm-card-img {
+    max-width: 60mm;
+  }
+
+  .print-book .rbm-card-actions,
+  .print-book .rbm-card-overlay {
+    display: none !important;
+  }
+
+  /* --- Single-recipe mode: only the lightbox article prints. --------------- */
+  body.print-recipe * {
+    visibility: hidden;
+  }
+
+  body.print-recipe .print-article,
+  body.print-recipe .print-article * {
+    visibility: visible;
+  }
+
+  body.print-recipe .print-article {
+    position: absolute;
+    inset: 0 auto auto 0;
+    width: 100%;
+    max-height: none;
+    overflow: visible;
+    box-shadow: none;
+    border: none;
+    border-radius: 0;
+  }
+
+  body.print-recipe .print-scroll {
+    overflow: visible !important;
+    max-height: none !important;
+  }
+
+  /* Plain text ingredient list in print (checkboxes hidden). */
+  body.print-recipe .print-checklist input,
+  body.print-recipe .print-checklist .rbm-checkbox {
+    display: none !important;
+  }
+
+  body.print-recipe .print-checklist li {
+    list-style: none;
+    break-inside: avoid;
+  }
+
+  /* Numbered steps, no break mid-item. */
+  body.print-recipe ol li,
+  body.print-recipe .print-steps li {
+    break-inside: avoid;
+  }
+
+  /* Focus rings / scrollbars / misc chrome. */
+  *:focus {
+    outline: none !important;
+  }
+  ::-webkit-scrollbar {
+    display: none;
+  }
+  img {
+    max-width: 100%;
+  }
+}
+

@@ -1,0 +1,8 @@
+minimumReleaseAgeExclude:
+  - '@types/node@26.4.1'
+# pnpm 10+ runtime settings (read from this file instead of package.json "pnpm").
+# Approves native postinstall builds for the toolchain we actually use.
+onlyBuiltDependencies:
+  - esbuild
+  - rollup
+  - '@tailwindcss/oxide'

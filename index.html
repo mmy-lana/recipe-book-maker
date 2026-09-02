@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta
+      name="description"
+      content="Create, collect and print your own recipe book — offline-first, right in your browser."
+    />
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#fafaf9" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#09090b" />
+    <title>Recipe Book Maker</title>
+    <script>
+      ;(function () {
+        // Anti-FOUC: resolve the theme exactly like useDark (storage key 'rbm-theme',
+        // null/auto falls back to system preference) before first paint.
+        try {
+          var v = localStorage.getItem('rbm-theme')
+          var sys = window.matchMedia('(prefers-color-scheme: dark)').matches
+          if (v === 'dark' || (v !== 'light' && sys)) {
+            document.documentElement.classList.add('dark')
+          }
+        } catch (e) {
+          if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+            document.documentElement.classList.add('dark')
+          }
+        }
+      })()
+    </script>
+  </head>
+  <body>
+    <div id="app"></div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

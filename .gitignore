@@ -1,0 +1,40 @@
+# dependencies
+node_modules/
+.pnpm-store/
+
+# build output
+dist/
+dist-ssr/
+*.local
+
+# caches / build info
+.vite/
+.turbo/
+*.tsbuildinfo
+
+# env & secrets — never commit
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.crt
+id_rsa*
+.npmrc
+.netrc
+secrets/
+credentials/**
+
+# editor / os
+.DS_Store
+.idea/
+.vscode/*
+!.vscode/extensions.json
+
+# ephemeral working documents (repo convention)
+PLAN.md
+AUDIT.md
+
+# logs
+pnpm-debug.log*
+lsof.*

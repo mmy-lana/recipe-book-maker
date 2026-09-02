@@ -30,7 +30,7 @@ defineEmits<{
           @change="$emit('update:modelValue', category)"
         />
         <span
-          class="flex h-11 w-full items-center justify-center rounded-lg border text-sm font-medium transition-colors duration-150 peer-focus-visible:outline-none peer-focus-visible:ring-2 peer-focus-visible:ring-amber-600 peer-focus-visible:ring-offset-2 peer-focus-visible:ring-offset-stone-50 dark:peer-focus-visible:ring-amber-400 dark:peer-focus-visible:ring-offset-zinc-950"
+          class="flex h-11 w-full items-center justify-center rounded-lg border px-2 text-center text-xs font-medium transition-colors duration-150 sm:text-sm peer-focus-visible:outline-none peer-focus-visible:ring-2 peer-focus-visible:ring-amber-600 peer-focus-visible:ring-offset-2 peer-focus-visible:ring-offset-stone-50 dark:peer-focus-visible:ring-amber-400 dark:peer-focus-visible:ring-offset-zinc-950"
           :class="
             modelValue === category
               ? 'border-transparent bg-amber-700 text-white shadow-sm dark:bg-amber-500 dark:text-zinc-950 dark:shadow-glow'

@@ -298,7 +298,7 @@ function onStepsChange(value: RecipeStep[]): void {
             autocomplete="off"
             @update:model-value="onDescriptionChange"
           />
-          <div class="grid grid-cols-1 gap-5 sm:grid-cols-2">
+          <div class="grid grid-cols-2 gap-3">
             <BaseInput
               ref="cookTimeInput"
               id="recipe-cook-time"
@@ -331,15 +331,15 @@ function onStepsChange(value: RecipeStep[]): void {
               class="appearance-none [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
               @update:model-value="setBasicField('servings', $event)"
             />
-            <CategoryPicker
-              :model-value="draft.category"
-              @update:model-value="onCategoryChange"
-            />
-            <DifficultyPicker
-              :model-value="draft.difficulty"
-              @update:model-value="onDifficultyChange"
-            />
           </div>
+          <CategoryPicker
+            :model-value="draft.category"
+            @update:model-value="onCategoryChange"
+          />
+          <DifficultyPicker
+            :model-value="draft.difficulty"
+            @update:model-value="onDifficultyChange"
+          />
           <TagEditor
             :model-value="draft.tags"
             :suggestions="props.tagSuggestions"

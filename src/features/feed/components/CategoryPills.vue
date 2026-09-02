@@ -21,7 +21,7 @@ const pills: { value: CategoryFilter; label: string }[] = [
   <div
     role="group"
     aria-label="Filter by category"
-    class="-mx-4 flex snap-x gap-2 overflow-x-auto px-4 pb-1 md:mx-0 md:flex-wrap md:overflow-visible md:px-0 md:pb-0"
+    class="no-scrollbar flex items-center gap-2 overflow-x-auto scroll-smooth snap-x"
   >
     <button
       v-for="pill in pills"

@@ -76,7 +76,7 @@ function moveDown(index: number): void {
               @input="(event) => updateText(index, (event.target as HTMLTextAreaElement).value)"
             />
           </label>
-          <div class="flex shrink-0 flex-col gap-1">
+          <div class="flex shrink-0 flex-col gap-1 border-l border-stone-200 pl-1 dark:border-zinc-700">
             <BaseIconButton
               :label="`Move step ${index + 1} up`"
               :disabled="index === 0"

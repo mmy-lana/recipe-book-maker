@@ -204,6 +204,7 @@ const hasAnyRecipes = computed(() => recipeStore.recipes.length > 0)
       </div>
 
       <FilterBar
+        v-if="hasAnyRecipes"
         :query="filterStore.query"
         :category="categoryFilter"
         :selected-tags="filterStore.tags"

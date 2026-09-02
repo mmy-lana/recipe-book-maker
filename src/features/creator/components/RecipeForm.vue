@@ -265,7 +265,7 @@ function onStepsChange(value: RecipeStep[]): void {
   <form class="w-full min-w-0" novalidate @submit.prevent="handleSubmit">
     <div class="grid grid-cols-1 gap-8 lg:grid-cols-2 lg:items-start">
       <!-- Left column: image + basics -->
-      <div class="flex flex-col gap-6 lg:sticky lg:top-24">
+      <div class="flex flex-col gap-8 lg:sticky lg:top-24">
         <ImageDropzone
           :model-value="draft.image"
           :preview-url="displayPreview"

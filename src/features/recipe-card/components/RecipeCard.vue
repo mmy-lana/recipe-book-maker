@@ -32,7 +32,7 @@ const visibleTags = computed(() => props.recipe.tags.slice(0, 3))
 </script>
 
 <template>
-  <article class="rbm-card group relative mb-4 break-inside-avoid md:mb-6">
+  <article class="rbm-card group relative mb-4 break-inside-avoid [transform:translateZ(0)] md:mb-6">
     <button
       type="button"
       class="block w-full min-w-0 rounded-card text-left focus-visible:outline-none"

@@ -29,7 +29,7 @@ function clear(): void {
 </script>
 
 <template>
-  <form role="search" class="relative w-full min-w-0" @submit.prevent="clear">
+  <form role="search" class="relative w-full min-w-0" @submit.prevent>
     <label for="recipe-search" class="sr-only">Search recipes</label>
     <Search
       aria-hidden="true"

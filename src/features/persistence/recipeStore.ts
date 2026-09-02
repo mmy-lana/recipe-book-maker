@@ -140,10 +140,14 @@ export const useRecipeStore = defineStore('recipe', () => {
     hydrated.value = true
   }
 
-  function create(draft: RecipeDraft): Recipe {
+  async function create(draft: RecipeDraft, imageBlob?: Blob | null): Promise<Recipe> {
     const now = Date.now()
+    const id = createId()
+    const image: Recipe['image'] = draft.image
+      ? { ...draft.image, ...(draft.image.kind === 'stored' ? { idbKey: id } : {}) }
+      : undefined
     const recipe: Recipe = {
-      id: createId(),
+      id,
       title: draft.title.trim(),
       description: draft.description.trim(),
       category: draft.category,
@@ -151,12 +155,15 @@ export const useRecipeStore = defineStore('recipe', () => {
       cookTimeMinutes: Number(draft.cookTimeMinutes),
       difficulty: draft.difficulty,
       servings: Number(draft.servings),
-      image: draft.image,
+      image,
       ingredients: draft.ingredients.map((ingredient) => ({ ...ingredient })),
       steps: draft.steps.map((step) => ({ ...step })),
       favorite: false,
       createdAt: now,
       updatedAt: now,
+    }
+    if (imageBlob && image?.kind === 'stored') {
+      await storeImageBlob(id, imageBlob)
     }
     recipes.value = [recipe, ...recipes.value]
     schedulePersist()
@@ -173,7 +180,13 @@ export const useRecipeStore = defineStore('recipe', () => {
     schedulePersist()
   }
 
-  function updateFromDraft(id: string, draft: RecipeDraft): void {
+  async function updateFromDraft(id: string, draft: RecipeDraft, imageBlob?: Blob | null): Promise<void> {
+    const image: Recipe['image'] = draft.image
+      ? { ...draft.image, ...(draft.image.kind === 'stored' ? { idbKey: id } : {}) }
+      : undefined
+    if (imageBlob && image?.kind === 'stored') {
+      await storeImageBlob(id, imageBlob)
+    }
     update(id, {
       title: draft.title.trim(),
       description: draft.description.trim(),
@@ -182,7 +195,7 @@ export const useRecipeStore = defineStore('recipe', () => {
       cookTimeMinutes: Number(draft.cookTimeMinutes),
       difficulty: draft.difficulty,
       servings: Number(draft.servings),
-      image: draft.image,
+      image,
       ingredients: draft.ingredients.map((ingredient) => ({ ...ingredient })),
       steps: draft.steps.map((step) => ({ ...step })),
     })

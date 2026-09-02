@@ -1,4 +1,4 @@
-import { computed, onScopeDispose, ref } from 'vue'
+import { computed, onScopeDispose, ref, toValue, type MaybeRefOrGetter } from 'vue'
 import { onBeforeRouteLeave, useRouter, type RouteLocationNormalized } from 'vue-router'
 import type { Recipe, RecipeDraft } from '@/types/recipe'
 import { useRecipeStore } from '@/features/persistence/recipeStore'
@@ -11,7 +11,7 @@ import { useUiStore } from '@/features/persistence/uiStore'
  */
 export function useRecipeForm(options: {
   mode: 'create' | 'edit'
-  recipeId?: string
+  recipeId?: MaybeRefOrGetter<string | undefined>
   onSaved: (id: string) => void
 }) {
   const recipeStore = useRecipeStore()
@@ -22,22 +22,22 @@ export function useRecipeForm(options: {
   const saving = ref(false)
 
   const existingRecipe = computed<Recipe | undefined>(() =>
-    options.mode === 'edit' && options.recipeId
-      ? recipeStore.byId.get(options.recipeId)
+    options.mode === 'edit'
+      ? recipeStore.byId.get(toValue(options.recipeId) ?? '') ?? undefined
       : undefined,
   )
 
   const submitLabel = computed(() => (options.mode === 'create' ? 'Save Recipe' : 'Save Changes'))
 
-  async function save(draft: RecipeDraft): Promise<void> {
+  async function save(draft: RecipeDraft, imageBlob?: Blob | null): Promise<void> {
     saving.value = true
     try {
-      let id = options.recipeId
+      let id = toValue(options.recipeId)
       if (options.mode === 'create') {
-        const created = recipeStore.create(draft)
+        const created = await recipeStore.create(draft, imageBlob)
         id = created.id
       } else if (id) {
-        recipeStore.updateFromDraft(id, draft)
+        await recipeStore.updateFromDraft(id, draft, imageBlob)
       }
       dirty.value = false
       uiStore.pushToast(

@@ -19,7 +19,7 @@ const props = defineProps<{
 }>()
 
 const emit = defineEmits<{
-  save: [draft: RecipeDraft]
+  save: [{ draft: RecipeDraft; imageBlob: Blob | null }]
   cancel: []
   dirtyChange: [isDirty: boolean]
 }>()
@@ -79,6 +79,7 @@ const errors = ref<Record<string, string>>({})
 // The form owns a temporary object URL for the currently selected upload so the
 // dropzone can preview it. Demo/initial inline data URLs render directly.
 const previewUrl = ref<string | null>(null)
+const activeImageBlob = ref<Blob | null>(null)
 let activeObjectUrl: string | null = null
 
 function revokeActiveUrl(): void {
@@ -93,6 +94,7 @@ function onImageFile(file: File): void {
   revokeActiveUrl()
   activeObjectUrl = URL.createObjectURL(file)
   previewUrl.value = activeObjectUrl
+  activeImageBlob.value = file
   const image = new Image()
   image.onload = () => {
     draft.value.image = {
@@ -109,6 +111,7 @@ function removeImage(): void {
   touch()
   revokeActiveUrl()
   previewUrl.value = null
+  activeImageBlob.value = null
   draft.value.image = undefined
 }
 
@@ -169,7 +172,12 @@ function focusFirstError(): void {
 
 function handleSubmit(): void {
   if (!validate()) return
-  emit('save', { ...draft.value })
+  const cleanDraft: RecipeDraft = {
+    ...draft.value,
+    ingredients: draft.value.ingredients.filter((i) => i.name.trim() !== ''),
+    steps: draft.value.steps.filter((s) => s.text.trim() !== ''),
+  }
+  emit('save', { draft: cleanDraft, imageBlob: activeImageBlob.value })
 }
 
 // --- Ingredients & steps ----------------------------------------------------
@@ -290,7 +298,7 @@ function onStepsChange(value: RecipeStep[]): void {
             autocomplete="off"
             @update:model-value="onDescriptionChange"
           />
-          <div class="grid grid-cols-2 gap-3">
+          <div class="grid grid-cols-1 gap-5 sm:grid-cols-2">
             <BaseInput
               ref="cookTimeInput"
               id="recipe-cook-time"
@@ -304,6 +312,7 @@ function onStepsChange(value: RecipeStep[]): void {
               :error="errors.cookTimeMinutes ?? null"
               placeholder="e.g. 25"
               autocomplete="off"
+              class="appearance-none [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
               @update:model-value="setBasicField('cookTimeMinutes', $event)"
             />
             <BaseInput
@@ -319,17 +328,18 @@ function onStepsChange(value: RecipeStep[]): void {
               :error="errors.servings ?? null"
               placeholder="e.g. 4"
               autocomplete="off"
+              class="appearance-none [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
               @update:model-value="setBasicField('servings', $event)"
             />
+            <CategoryPicker
+              :model-value="draft.category"
+              @update:model-value="onCategoryChange"
+            />
+            <DifficultyPicker
+              :model-value="draft.difficulty"
+              @update:model-value="onDifficultyChange"
+            />
           </div>
-          <CategoryPicker
-            :model-value="draft.category"
-            @update:model-value="onCategoryChange"
-          />
-          <DifficultyPicker
-            :model-value="draft.difficulty"
-            @update:model-value="onDifficultyChange"
-          />
           <TagEditor
             :model-value="draft.tags"
             :suggestions="props.tagSuggestions"

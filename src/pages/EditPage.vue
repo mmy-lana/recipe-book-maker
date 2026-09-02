@@ -16,7 +16,7 @@ const recipeId = computed(() => String(route.params.id ?? ''))
 
 const { existingRecipe, submitLabel, save, markDirty } = useRecipeForm({
   mode: 'edit',
-  recipeId: recipeId.value,
+  recipeId,
   onSaved: () => {
     void router.push({ name: 'feed' })
   },
@@ -29,8 +29,8 @@ if (notFound.value) {
   void router.replace({ name: 'feed' })
 }
 
-async function handleSave(draft: RecipeDraft): Promise<void> {
-  await save(draft)
+async function handleSave(payload: { draft: RecipeDraft; imageBlob: Blob | null }): Promise<void> {
+  await save(payload.draft, payload.imageBlob)
 }
 </script>
 

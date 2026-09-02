@@ -41,7 +41,7 @@ defineEmits<{
         class="size-3.5"
       />
       <span>{{ entry.tag }}</span>
-      <span class="text-xs font-normal opacity-70" aria-hidden="true">
+      <span v-if="entry.count > 1" class="text-xs font-normal opacity-70" aria-hidden="true">
         {{ entry.count }}
       </span>
     </button>

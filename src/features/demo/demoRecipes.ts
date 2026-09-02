@@ -50,7 +50,7 @@ export const DEMO_RECIPES: Recipe[] = [
     cookTimeMinutes: 15,
     difficulty: 'easy',
     servings: 2,
-    image: makeCover({ width: 900, height: 900, palette: 'stone', motif: 'noodles' }),
+    image: makeCover({ width: 1120, height: 700, palette: 'stone', motif: 'noodles' }),
     ingredients: [
       { id: 'demo-noodles-i1', amount: 200, unit: 'g', name: 'spaghetti or udon' },
       { id: 'demo-noodles-i2', amount: 3, unit: 'clove', name: 'garlic, minced' },

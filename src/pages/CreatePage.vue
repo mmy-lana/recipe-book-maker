@@ -15,8 +15,8 @@ const { submitLabel, save, markDirty } = useRecipeForm({
   },
 })
 
-async function handleSave(draft: RecipeDraft): Promise<void> {
-  await save(draft)
+async function handleSave(payload: { draft: RecipeDraft; imageBlob: Blob | null }): Promise<void> {
+  await save(payload.draft, payload.imageBlob)
 }
 </script>
 

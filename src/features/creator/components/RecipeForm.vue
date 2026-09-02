@@ -312,7 +312,7 @@ function onStepsChange(value: RecipeStep[]): void {
               :error="errors.cookTimeMinutes ?? null"
               placeholder="e.g. 25"
               autocomplete="off"
-              class="appearance-none [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
+              input-class="no-spinner text-center"
               @update:model-value="setBasicField('cookTimeMinutes', $event)"
             />
             <BaseInput
@@ -328,7 +328,7 @@ function onStepsChange(value: RecipeStep[]): void {
               :error="errors.servings ?? null"
               placeholder="e.g. 4"
               autocomplete="off"
-              class="appearance-none [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
+              input-class="no-spinner text-center"
               @update:model-value="setBasicField('servings', $event)"
             />
           </div>

@@ -71,7 +71,7 @@ function moveDown(index: number): void {
         :key="ingredient.id"
         class="rounded-xl border border-stone-200 bg-white p-3 shadow-sm dark:border-zinc-700/70 dark:bg-zinc-800"
       >
-        <div class="grid gap-2 sm:grid-cols-[68px_78px_1fr_auto] sm:items-center">
+        <div class="grid gap-2 sm:grid-cols-[74px_78px_1fr_auto] sm:items-center">
           <label :for="`ingredient-amount-${index}`" class="w-full">
             <span class="sr-only">Amount for ingredient {{ index + 1 }}</span>
             <input
@@ -83,7 +83,7 @@ function moveDown(index: number): void {
               :value="ingredient.amount === null ? '' : ingredient.amount"
               autocomplete="off"
               placeholder="1.5"
-              class="h-11 w-full appearance-none rounded-xl border border-stone-300 bg-white px-3 text-sm text-stone-900 shadow-sm transition-colors duration-150 placeholder:text-stone-400 focus:outline-none focus:ring-2 focus:ring-amber-600 focus:ring-offset-2 focus:ring-offset-stone-50 [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none dark:border-zinc-700 dark:bg-zinc-800 dark:text-zinc-100 dark:placeholder:text-zinc-500 dark:focus:ring-amber-400 dark:focus:ring-offset-zinc-950"
+              class="no-spinner h-11 w-full rounded-xl border border-stone-300 bg-white px-3 text-center text-sm text-stone-900 shadow-sm transition-colors duration-150 placeholder:text-stone-400 focus:outline-none focus:ring-2 focus:ring-amber-600 focus:ring-offset-2 focus:ring-offset-stone-50 dark:border-zinc-700 dark:bg-zinc-800 dark:text-zinc-100 dark:placeholder:text-zinc-500 dark:focus:ring-amber-400 dark:focus:ring-offset-zinc-950"
               @input="(event) => updateAmount(index, (event.target as HTMLInputElement).value)"
             />
           </label>

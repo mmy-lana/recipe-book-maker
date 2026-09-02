@@ -9,12 +9,14 @@ const props = withDefaults(
     error?: string | null
     hint?: string | null
     modelValue?: string
+    inputClass?: string
   }>(),
   {
     labelHidden: false,
     error: null,
     hint: null,
     modelValue: '',
+    inputClass: '',
   },
 )
 
@@ -30,7 +32,7 @@ const describedBy = computed(() => {
   return undefined
 })
 
-const inputClass = computed(() =>
+const computedInputClass = computed(() =>
   [
     'w-full min-w-0 min-h-11 rounded-xl border bg-white px-3.5 py-2.5 text-sm text-stone-900 shadow-sm',
     'placeholder:text-stone-400',
@@ -40,6 +42,7 @@ const inputClass = computed(() =>
     props.error
       ? 'border-rose-400 focus:ring-rose-600 dark:border-rose-500 dark:focus:ring-rose-400'
       : 'border-stone-300 dark:border-zinc-700',
+    props.inputClass,
   ].join(' '),
 )
 
@@ -67,7 +70,7 @@ defineExpose({
       v-bind="attrs"
       :name="(attrs.name as string | undefined) ?? props.id"
       :value="props.modelValue"
-      :class="inputClass"
+      :class="computedInputClass"
       :aria-invalid="props.error ? 'true' : undefined"
       :aria-describedby="describedBy"
       @input="onInput"

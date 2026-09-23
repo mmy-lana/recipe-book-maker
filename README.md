@@ -42,7 +42,7 @@ Live Demo: [https://recipe-book-maker.vercel.app/](https://recipe-book-maker.ver
 
 1. Clone the repository:
    ```bash
-   git clone https://github.com/your-username/recipe-book-maker.git
+   git clone https://github.com/mmy-lana/recipe-book-maker.git
    cd recipe-book-maker
    ```
 

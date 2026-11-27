@@ -14,7 +14,7 @@ withDefaults(
 <template>
   <div
     :class="[aspect, rounded]"
-    class="w-full animate-pulse bg-stone-200/80 dark:bg-zinc-800"
+    class="w-full animate-pulse bg-surface-sunken/80 dark:bg-night-card"
     role="presentation"
     aria-hidden="true"
   />

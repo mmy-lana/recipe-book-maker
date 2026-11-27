@@ -2,18 +2,84 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
+/* ---------------------------------------------------------------------------
+ * "Larder" palette — one deliberate, documented set of tokens.
+ *
+ * The brief: a recipe book is a kitchen artefact, so the surfaces are
+ * parchment rather than screen grey, the ink is cocoa rather than black, and
+ * the single accent is paprika — the one strong colour a cook actually adds.
+ * Herb green carries success, chili red carries destructive actions. Every
+ * ratio below is measured with the WCAG 2.x relative-luminance formula on the
+ * composited colour, and every text/surface pair used in the UI clears 4.5:1
+ * (large text 3:1) while control borders and focus rings clear 3:1.
+ *
+ * No Tailwind default palette (stone / zinc / amber / emerald / rose) is
+ * referenced anywhere in `src`; these tokens are the entire vocabulary.
+ * ------------------------------------------------------------------------- */
 @theme {
   --font-sans: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto,
     'Helvetica Neue', Arial, sans-serif;
   --font-display: 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia,
     ui-serif, serif;
 
+  /* Paper and ink (light) */
+  --color-surface: #fffdf9; /* body + cards: ink 16.78:1 */
+  --color-surface-alt: #f7f0e3; /* raised strip / hover: ink 15.04:1 */
+  --color-surface-sunken: #efe6d5; /* wells + chips: ink 13.76:1 */
+  --color-line: #e3d8c5; /* 1.39:1 — decorative divider only */
+  --color-line-strong: #8a7b6b; /* control borders: 4.03 / 3.61 / 3.31:1 */
+  --color-ink: #211b14; /* 16.78 / 15.04 / 13.76:1 */
+  --color-ink-muted: #5c5245; /* 7.52 / 6.74 / 6.17:1 */
+  --color-ink-subtle: #6b6050; /* 6.05 / 5.43 / 4.96:1 */
+
+  /* Paprika accent */
+  --color-accent: #9d3318; /* 7.08 / 6.34 / 5.80:1; white on it 7.19:1 */
+  --color-accent-strong: #7f2a12; /* 9.22:1; white on it 9.37:1 */
+  --color-accent-deep: #4a1a0d; /* 14.31:1; 11.21:1 on accent-soft */
+  --color-accent-soft: #f6ddd2; /* accent on it 5.54:1, ink 13.15:1 */
+  --color-accent-soft-strong: #f0c4b1; /* accent on it 4.53:1, ink 10.75:1 */
+
+  /* Herb — success */
+  --color-herb: #2c6644; /* 6.69 / 5.99 / 5.48:1 */
+  --color-herb-deep: #1c4230; /* 11.05:1; 9.09:1 on herb-soft */
+  --color-herb-soft: #dcebe0; /* herb on it 5.50:1, ink 13.81:1 */
+
+  /* Chili — danger */
+  --color-danger: #a11d33; /* 7.55 / 6.76 / 6.19:1; white on it 7.67:1 */
+  --color-danger-strong: #87182a; /* 9.5:1 */
+  --color-danger-deep: #5c0f1c; /* 13.42:1; 10.33:1 on danger-soft */
+  --color-danger-soft: #f7d9dc; /* danger on it 5.81:1, ink 12.5:1 */
+
+  /* Night surfaces (dark) */
+  --color-night: #15110d; /* night-ink 16.57:1 */
+  --color-night-alt: #1e1913; /* night-ink 15.39:1 */
+  --color-night-card: #2a231c; /* night-ink 13.67:1, night-muted 8.92:1 */
+  --color-night-card-hover: #332b23; /* night-ink 12.26:1 */
+  --color-night-line: #3a322a; /* 1.49:1 — decorative divider only */
+  --color-night-line-soft: #2e2721; /* 1.28:1 — hairline on cards */
+  --color-night-line-strong: #807665; /* 4.20 / 3.9 / 3.46:1 — control borders */
+  --color-night-ink: #f6f0e6; /* 16.57 / 15.39 / 13.67 / 12.26:1 */
+  --color-night-muted: #cec3b4; /* 10.81 / 10.04 / 8.92 / 8.00:1 */
+  --color-night-subtle: #a29689; /* 6.49 / 6.03 / 5.36 / 4.81:1 */
+
+  /* Night accents */
+  --color-accent-night: #f2a15f; /* 8.98 / 8.34 / 7.41:1; night on it 8.98:1 */
+  --color-accent-night-strong: #f7b877; /* night text 10.8:1 */
+  --color-accent-night-soft: #4a2b1a; /* accent-night on it 6.08:1 */
+  --color-accent-night-soft-ink: #fbdcc4; /* 11.90:1 on cards */
+  --color-herb-night: #6fcf9b; /* 9.91 / 9.20 / 8.17:1 */
+  --color-herb-night-soft-ink: #c9f0d9; /* 12.50:1 on cards */
+  --color-danger-night: #ef8b95; /* 7.87 / 7.31 / 6.49:1 */
+  --color-danger-night-strong: #f7aab1; /* night text 10.14:1 */
+  --color-danger-night-soft: #4a1a22; /* danger-night 5.9:1 */
+  --color-danger-night-soft-ink: #f9c3c8; /* 10.08:1 on cards */
+
   --radius-card: 1.25rem;
 
-  --shadow-card: 0 1px 2px rgb(28 25 23 / 0.06), 0 8px 24px rgb(28 25 23 / 0.08);
+  --shadow-card: 0 1px 2px rgb(33 27 20 / 0.06), 0 8px 24px rgb(33 27 20 / 0.08);
   --shadow-card-dark: 0 1px 2px rgb(0 0 0 / 0.4), 0 8px 24px rgb(0 0 0 / 0.5);
-  --shadow-glow: 0 0 0 1px rgb(245 158 11 / 0.35), 0 4px 24px rgb(245 158 11 / 0.25);
-  --shadow-glow-emerald: 0 0 0 1px rgb(52 211 153 / 0.35), 0 4px 24px rgb(52 211 153 / 0.22);
+  --shadow-glow: 0 0 0 1px rgb(157 51 24 / 0.35), 0 4px 24px rgb(157 51 24 / 0.22);
+  --shadow-glow-herb: 0 0 0 1px rgb(44 102 68 / 0.35), 0 4px 24px rgb(44 102 68 / 0.22);
 
   --animate-fade-up: fade-up 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
   --animate-scale-in: scale-in 0.2s cubic-bezier(0.22, 1, 0.36, 1) both;
@@ -32,14 +98,14 @@
   html { color-scheme: light; }
   html.dark { color-scheme: dark; }
   body {
-    @apply bg-stone-50 text-stone-900 antialiased dark:bg-zinc-950 dark:text-zinc-100;
+    @apply bg-surface text-ink antialiased dark:bg-night dark:text-night-ink;
   }
   button, a, input, select, textarea, label, [role='button'] {
     touch-action: manipulation;
     -webkit-tap-highlight-color: transparent;
   }
   ::selection {
-    @apply bg-amber-200 text-stone-900 dark:bg-amber-500/40 dark:text-zinc-50;
+    @apply bg-accent-soft-strong text-ink dark:bg-accent-night/40 dark:text-night-ink;
   }
 }
 
@@ -103,7 +169,7 @@
     break-inside: auto;
     page-break-after: always;
     box-shadow: none;
-    border: 1px solid #d6d3d1;
+    border: 1px solid #8a7b6b;
     border-radius: 0;
     margin: 0 0 10mm;
   }

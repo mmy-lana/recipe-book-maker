@@ -12,9 +12,9 @@ defineEmits<{
 }>()
 
 const kindVisuals: Record<Toast['kind'], { icon: typeof Info; iconClass: string; label: string }> = {
-  info: { icon: Info, iconClass: 'text-amber-600 dark:text-amber-400', label: 'Notice' },
-  success: { icon: CircleCheck, iconClass: 'text-emerald-600 dark:text-emerald-400', label: 'Success' },
-  error: { icon: CircleAlert, iconClass: 'text-rose-600 dark:text-rose-400', label: 'Error' },
+  info: { icon: Info, iconClass: 'text-accent dark:text-accent-night', label: 'Notice' },
+  success: { icon: CircleCheck, iconClass: 'text-herb dark:text-herb-night', label: 'Success' },
+  error: { icon: CircleAlert, iconClass: 'text-danger dark:text-danger-night', label: 'Error' },
 }
 </script>
 
@@ -27,7 +27,7 @@ const kindVisuals: Record<Toast['kind'], { icon: typeof Info; iconClass: string;
     <div
       v-for="toast in toasts"
       :key="toast.id"
-      class="pointer-events-auto flex items-start gap-3 rounded-2xl border border-stone-200/80 bg-white p-3 pl-4 shadow-card motion-safe:animate-fade-up dark:border-zinc-700/70 dark:bg-zinc-800 dark:shadow-card-dark"
+      class="pointer-events-auto flex items-start gap-3 rounded-2xl border border-line/80 bg-surface p-3 pl-4 shadow-card motion-safe:animate-fade-up dark:border-night-line-strong/70 dark:bg-night-card dark:shadow-card-dark"
     >
       <component
         :is="kindVisuals[toast.kind].icon"
@@ -35,7 +35,7 @@ const kindVisuals: Record<Toast['kind'], { icon: typeof Info; iconClass: string;
         class="mt-1 size-4 shrink-0"
         :class="kindVisuals[toast.kind].iconClass"
       />
-      <span class="min-w-0 flex-1 text-sm leading-5 text-stone-800 dark:text-zinc-100">
+      <span class="min-w-0 flex-1 text-sm leading-5 text-ink dark:text-night-ink">
         {{ toast.message }}
       </span>
       <BaseIconButton :label="`Dismiss ${kindVisuals[toast.kind].label.toLowerCase()} message`" @click="$emit('dismiss', toast.id)">

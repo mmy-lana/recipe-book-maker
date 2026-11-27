@@ -77,15 +77,15 @@ function remove(): void {
 <template>
   <div class="w-full min-w-0">
     <label
-      class="mb-1.5 block text-sm font-medium text-stone-700 dark:text-zinc-300"
+      class="mb-1.5 block text-sm font-medium text-ink-muted dark:text-night-muted"
       for="recipe-cover"
     >
       Cover Photo
     </label>
 
     <div
-      class="relative w-full overflow-hidden rounded-2xl border-2 border-dashed border-stone-300 bg-white transition-colors duration-150 dark:border-zinc-700 dark:bg-zinc-800"
-      :class="dragActive ? 'border-amber-600 bg-amber-50 dark:border-amber-500 dark:bg-zinc-700' : ''"
+      class="relative w-full overflow-hidden rounded-2xl border-2 border-dashed border-line-strong bg-surface transition-colors duration-150 dark:border-night-line-strong dark:bg-night-card"
+      :class="dragActive ? 'border-accent bg-accent-soft dark:border-accent-night dark:bg-night-card-hover' : ''"
       :style="previewStyle"
       @dragenter="onDragEnter"
       @dragover="onDragOver"
@@ -103,7 +103,7 @@ function remove(): void {
       <!-- Loading placeholder while the blob resolves -->
       <div
         v-else-if="props.loading"
-        class="absolute inset-0 flex items-center justify-center bg-stone-100 text-sm text-stone-500 dark:bg-zinc-700/50 dark:text-zinc-400"
+        class="absolute inset-0 flex items-center justify-center bg-surface-alt text-sm text-ink-subtle dark:bg-night-card-hover/50 dark:text-night-muted"
       >
         Loading cover…
       </div>
@@ -118,11 +118,11 @@ function remove(): void {
         <span class="sr-only" id="recipe-cover-prompt-label">
           Add a cover photo by choosing a file or dragging one here
         </span>
-        <ImagePlus aria-hidden="true" class="size-8 text-amber-600 dark:text-amber-400" />
-        <span class="text-sm font-medium text-stone-700 dark:text-zinc-200">
+        <ImagePlus aria-hidden="true" class="size-8 text-accent dark:text-accent-night" />
+        <span class="text-sm font-medium text-ink-muted dark:text-night-ink">
           Add Cover Photo
         </span>
-        <span class="text-xs text-stone-500 dark:text-zinc-400">
+        <span class="text-xs text-ink-subtle dark:text-night-muted">
           Drop an image here or choose a file…
         </span>
       </button>
@@ -141,7 +141,7 @@ function remove(): void {
       <!-- Remove overlay -->
       <div
         v-if="hasPreview"
-        class="absolute inset-x-0 bottom-0 flex justify-end bg-gradient-to-t from-zinc-950/60 to-transparent p-2"
+        class="absolute inset-x-0 bottom-0 flex justify-end bg-gradient-to-t from-ink/60 to-transparent p-2"
       >
         <BaseIconButton
           label="Remove Cover Photo"

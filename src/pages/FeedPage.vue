@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, ref, watch } from 'vue'
-import { onBeforeRouteUpdate, useRoute, useRouter } from 'vue-router'
+import { onBeforeRouteUpdate, useRoute, useRouter, type LocationQuery } from 'vue-router'
 import { BookHeart, RefreshCw } from 'lucide-vue-next'
 import type { Recipe } from '@/types/recipe'
 import { DEMO_RECIPES } from '@/features/demo/demoRecipes'
@@ -9,11 +9,6 @@ import { useFilterStore } from '@/features/persistence/filterStore'
 import { useUiStore } from '@/features/persistence/uiStore'
 import { useFilterUrlSync } from '@/features/feed/composables/useFilterUrlSync'
 import { useRecipeImage, releaseRecipeImage, resolveRecipeImageUrl } from '@/features/persistence/useRecipeImage'
-import {
-  describeImport,
-  downloadPayload,
-  parseImportPayload,
-} from '@/features/persistence/exportImport'
 import FilterBar from '@/features/feed/components/FilterBar.vue'
 import type { CategoryFilter } from '@/features/feed/components/CategoryPills.vue'
 import RecipeGrid from '@/features/feed/components/RecipeGrid.vue'
@@ -77,6 +72,12 @@ watch(
 watch(
   () => uiStore.activeRecipeId,
   (id) => {
+    // Only mirror the lightbox into the URL while the feed is the current
+    // route. A `replace` issued while another navigation is in flight (e.g.
+    // opening the editor) would cancel that navigation.
+    if (route.name !== 'feed') return
+    const current = typeof route.query.recipe === 'string' ? route.query.recipe : null
+    if ((id ?? null) === current) return
     const query = { ...route.query }
     if (id) query.recipe = id
     else delete query.recipe
@@ -84,8 +85,8 @@ watch(
   },
 )
 
-function syncFromRouteQuery(): void {
-  const id = typeof route.query.recipe === 'string' ? route.query.recipe : null
+function syncFromRouteQuery(query: LocationQuery = route.query): void {
+  const id = typeof query.recipe === 'string' ? query.recipe : null
   if (id && recipeStore.byId.get(id)) {
     uiStore.openRecipe(id)
   } else {
@@ -93,8 +94,8 @@ function syncFromRouteQuery(): void {
   }
 }
 
-onBeforeRouteUpdate(() => {
-  syncFromRouteQuery()
+onBeforeRouteUpdate((to) => {
+  syncFromRouteQuery(to.query)
 })
 syncFromRouteQuery()
 
@@ -110,9 +111,12 @@ function toggleFavorite(recipe: Recipe): void {
   recipeStore.toggleFavorite(recipe.id)
 }
 
-function goEdit(recipe: Recipe): void {
-  uiStore.closeRecipe()
-  void router.push({ name: 'edit', params: { id: recipe.id } })
+async function goEdit(recipe: Recipe): Promise<void> {
+  // Navigate first and only then drop the lightbox: leaving the feed unmounts
+  // it anyway, and closing the sheet up front would fire a competing
+  // `replace('/')` that cancels the route change.
+  const failure = await router.push({ name: 'edit', params: { id: recipe.id } })
+  if (!failure) uiStore.closeRecipe()
 }
 
 function requestDelete(recipe: Recipe): void {
@@ -128,44 +132,6 @@ function requestDelete(recipe: Recipe): void {
       uiStore.pushToast('success', 'Recipe deleted.')
     },
   })
-}
-
-// Export / import handlers.
-async function handleExport(): Promise<void> {
-  const payload = await recipeStore.exportPayload()
-  downloadPayload(payload)
-  uiStore.pushToast(
-    'success',
-    `Exported ${payload.recipes.length} recipe${payload.recipes.length === 1 ? '' : 's'}.`,
-  )
-}
-
-function handleImportFile(file: File): void {
-  const reader = new FileReader()
-  reader.onload = () => {
-    const text = String(reader.result ?? '')
-    const { payload, skipped, error } = parseImportPayload(text)
-    if (error || !payload) {
-      uiStore.pushToast('error', error ?? 'Could not read that file.')
-      return
-    }
-    const existingIds = new Set(recipeStore.recipes.map((recipe) => recipe.id))
-    const summary = describeImport(payload, existingIds)
-    uiStore.askConfirm({
-      title: 'Import Recipes?',
-      body: `${summary}${skipped > 0 ? ` ${skipped} invalid entr${skipped === 1 ? 'y' : 'ies'} skipped.` : ''}`,
-      confirmLabel: 'Import',
-      tone: 'default',
-      onConfirm: async () => {
-        const { imported, updated } = await recipeStore.importFromPayload(payload)
-        uiStore.pushToast(
-          'success',
-          `Imported ${imported}, updated ${updated}${skipped > 0 ? `, skipped ${skipped} invalid` : ''}.`,
-        )
-      },
-    })
-  }
-  reader.readAsText(file)
 }
 
 function loadDemoRecipes(): void {
@@ -196,7 +162,7 @@ const hasAnyRecipes = computed(() => recipeStore.recipes.length > 0)
     <div class="flex flex-col gap-4" data-print="hide">
       <div class="flex items-end justify-between gap-3">
         <div>
-          <h1 class="font-display text-2xl text-stone-900 sm:text-3xl dark:text-zinc-100">
+          <h1 class="font-display text-2xl text-ink sm:text-3xl dark:text-night-ink">
             Recipe Book
           </h1>
           <h2 class="sr-only">Recipes</h2>

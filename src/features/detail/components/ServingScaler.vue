@@ -17,28 +17,28 @@ const scaledServings = computed(() => props.servings * props.multiplier)
 
 <template>
   <div class="flex flex-wrap items-center justify-between gap-3">
-    <p class="text-sm font-medium text-stone-700 dark:text-zinc-300">
+    <p class="text-sm font-medium text-ink-muted dark:text-night-muted">
       Serves
-      <span class="tabular-nums text-stone-900 dark:text-zinc-100">
+      <span class="tabular-nums text-ink dark:text-night-ink">
         {{ scaledServings }}
       </span>
     </p>
     <div
       role="group"
       aria-label="Scale recipe servings"
-      class="inline-flex items-center gap-1 rounded-full bg-stone-100 p-1 dark:bg-zinc-800"
+      class="inline-flex items-center gap-1 rounded-full bg-surface-alt p-1 dark:bg-night-card"
     >
       <button
         v-for="value in MULTIPLIERS"
         :key="value"
         type="button"
         :aria-pressed="props.multiplier === value"
-        :aria-label="`Scale ingredients by ${value}`"
-        class="inline-flex h-11 min-w-11 items-center justify-center rounded-full px-3 text-sm font-semibold tabular-nums transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-600 focus-visible:ring-offset-2 focus-visible:ring-offset-stone-50 dark:focus-visible:ring-amber-400 dark:focus-visible:ring-offset-zinc-950"
+        :aria-label="`Scale servings to ${value}x`"
+        class="inline-flex h-11 min-w-11 items-center justify-center rounded-full px-3 text-sm font-semibold tabular-nums transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-surface dark:focus-visible:ring-accent-night dark:focus-visible:ring-offset-night"
         :class="
           props.multiplier === value
-            ? 'bg-white text-amber-800 shadow-sm dark:bg-zinc-900 dark:text-amber-200 dark:shadow-glow'
-            : 'text-stone-600 hover:bg-stone-200/70 dark:text-zinc-300 dark:hover:bg-zinc-700'
+            ? 'bg-surface text-accent-strong shadow-sm dark:bg-night-alt dark:text-accent-night-soft-ink dark:shadow-glow'
+            : 'text-ink-muted hover:bg-surface-sunken/70 dark:text-night-muted dark:hover:bg-night-card-hover'
         "
         @click="emit('update:multiplier', value)"
       >

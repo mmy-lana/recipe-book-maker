@@ -34,7 +34,10 @@ export async function detectStorageMode(): Promise<StorageMode> {
 /** Persist a full recipe list to the current storage backend. */
 export async function saveRecipes(mode: StorageMode, recipes: Recipe[]): Promise<void> {
   if (mode === 'idb') {
-    await set(RECIPES_KEY, recipes)
+    // `recipes` comes from a Vue ref, so nested values are reactive proxies
+    // that the structured-clone algorithm rejects (DataCloneError). Recipe
+    // data is JSON-safe by design, so persist a plain deep copy.
+    await set(RECIPES_KEY, JSON.parse(JSON.stringify(recipes)) as Recipe[])
     return
   }
   if (mode === 'local') {

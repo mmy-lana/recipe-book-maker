@@ -41,13 +41,13 @@ const describedBy = computed(() => {
 
 const selectClass = computed(() =>
   [
-    'w-full min-w-0 min-h-11 appearance-none rounded-xl border bg-white px-3.5 py-2.5 pr-10 text-sm text-stone-900 shadow-sm',
+    'w-full min-w-0 min-h-11 appearance-none rounded-xl border bg-surface px-3.5 py-2.5 pr-10 text-sm text-ink shadow-sm',
     'transition-colors duration-150',
-    'focus:outline-none focus:ring-2 focus:ring-amber-600 focus:ring-offset-2 focus:ring-offset-stone-50 dark:focus:ring-amber-400 dark:focus:ring-offset-zinc-950',
-    'dark:bg-zinc-800 dark:text-zinc-100',
+    'focus:outline-none focus:ring-2 focus:ring-accent focus:ring-offset-2 focus:ring-offset-surface dark:focus:ring-accent-night dark:focus:ring-offset-night',
+    'dark:bg-night-card dark:text-night-ink',
     props.error
-      ? 'border-rose-400 focus:ring-rose-600 dark:border-rose-500 dark:focus:ring-rose-400'
-      : 'border-stone-300 dark:border-zinc-700',
+      ? 'border-danger focus:ring-danger dark:border-danger-night dark:focus:ring-danger-night'
+      : 'border-line-strong dark:border-night-line-strong',
   ].join(' '),
 )
 
@@ -65,7 +65,7 @@ defineExpose({
   <div class="w-full min-w-0">
     <label
       :for="props.id"
-      :class="props.labelHidden ? 'sr-only' : 'mb-1.5 block text-sm font-medium text-stone-700 dark:text-zinc-300'"
+      :class="props.labelHidden ? 'sr-only' : 'mb-1.5 block text-sm font-medium text-ink-muted dark:text-night-muted'"
     >
       {{ props.label }}
     </label>
@@ -94,20 +94,20 @@ defineExpose({
       </select>
       <ChevronDown
         aria-hidden="true"
-        class="pointer-events-none absolute right-3 top-1/2 size-4 -translate-y-1/2 text-stone-400 dark:text-zinc-500"
+        class="pointer-events-none absolute right-3 top-1/2 size-4 -translate-y-1/2 text-ink-subtle dark:text-night-subtle"
       />
     </div>
     <p
       v-if="props.error"
       :id="`${props.id}-error`"
-      class="mt-1.5 text-sm text-rose-600 dark:text-rose-400"
+      class="mt-1.5 text-sm text-danger dark:text-danger-night"
     >
       {{ props.error }}
     </p>
     <p
       v-else-if="props.hint"
       :id="`${props.id}-hint`"
-      class="mt-1.5 text-sm text-stone-500 dark:text-zinc-400"
+      class="mt-1.5 text-sm text-ink-subtle dark:text-night-muted"
     >
       {{ props.hint }}
     </p>

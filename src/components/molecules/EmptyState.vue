@@ -18,11 +18,11 @@ defineEmits<{
 
 <template>
   <div
-    class="flex w-full flex-col items-start gap-1 rounded-card border border-dashed border-stone-300 bg-white/60 p-6 sm:items-center sm:text-center dark:border-zinc-700 dark:bg-zinc-900/40"
+    class="flex w-full flex-col items-start gap-1 rounded-card border border-dashed border-line-strong bg-surface/60 p-6 sm:items-center sm:text-center dark:border-night-line-strong dark:bg-night-alt/40"
   >
-    <component :is="icon" v-if="icon" aria-hidden="true" class="mb-3 size-8 text-amber-600 dark:text-amber-400" />
-    <h2 class="font-display text-xl text-stone-900 dark:text-zinc-100">{{ title }}</h2>
-    <p v-if="body" class="max-w-md text-sm leading-6 text-stone-600 dark:text-zinc-400">
+    <component :is="icon" v-if="icon" aria-hidden="true" class="mb-3 size-8 text-accent dark:text-accent-night" />
+    <h2 class="font-display text-xl text-ink dark:text-night-ink">{{ title }}</h2>
+    <p v-if="body" class="max-w-md text-sm leading-6 text-ink-muted dark:text-night-muted">
       {{ body }}
     </p>
     <div class="mt-4 flex w-full flex-wrap items-center gap-3 sm:w-auto sm:justify-center">

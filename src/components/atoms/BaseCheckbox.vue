@@ -28,20 +28,20 @@ const inputEl = ref<HTMLInputElement | null>(null)
 
 const inputClass = computed(() =>
   [
-    'mt-0.5 size-4 shrink-0 cursor-pointer rounded border-stone-300',
-    'text-amber-700 focus:ring-amber-600',
-    'dark:border-zinc-600 dark:bg-zinc-800 dark:text-amber-500 dark:focus:ring-amber-400',
-    'focus:ring-2 focus:ring-offset-2 focus:ring-offset-stone-50 dark:focus:ring-offset-zinc-950',
+    'mt-0.5 size-4 shrink-0 cursor-pointer rounded border-line-strong',
+    'text-accent-strong focus:ring-accent',
+    'dark:border-night-line-strong dark:bg-night-card dark:text-accent-night dark:focus:ring-accent-night',
+    'focus:ring-2 focus:ring-offset-2 focus:ring-offset-surface dark:focus:ring-offset-night',
     'disabled:cursor-not-allowed disabled:opacity-50',
   ].join(' '),
 )
 
 const contentClass = computed(() =>
   [
-    'min-w-0 flex-1 text-sm leading-6 text-stone-800 dark:text-zinc-100',
+    'min-w-0 flex-1 text-sm leading-6 text-ink dark:text-night-ink',
     'transition-colors duration-150',
     props.modelValue && props.strikeChecked
-      ? 'text-stone-400 line-through decoration-stone-300 dark:text-zinc-500 dark:decoration-zinc-600'
+      ? 'text-ink-subtle line-through decoration-line-strong dark:text-night-subtle dark:decoration-night-line-strong'
       : '',
   ].join(' '),
 )

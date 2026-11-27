@@ -13,24 +13,24 @@ const props = withDefaults(
 )
 
 const dotClasses: Record<NonNullable<typeof props.tone>, string> = {
-  neutral: 'bg-stone-400 dark:bg-zinc-500',
-  amber: 'bg-amber-600 dark:bg-amber-400',
-  emerald: 'bg-emerald-600 dark:bg-emerald-400',
-  rose: 'bg-rose-600 dark:bg-rose-400',
-  glass: 'bg-stone-100',
+  neutral: 'bg-ink-subtle dark:bg-night-subtle',
+  amber: 'bg-accent dark:bg-accent-night',
+  emerald: 'bg-herb dark:bg-herb-night',
+  rose: 'bg-danger dark:bg-danger-night',
+  glass: 'bg-surface-alt',
 }
 
 const chipClasses: Record<NonNullable<typeof props.tone>, string> = {
   neutral:
-    'bg-stone-100 text-stone-700 dark:bg-zinc-700/80 dark:text-zinc-200',
+    'bg-surface-alt text-ink-muted dark:bg-night-card-hover/80 dark:text-night-ink',
   amber:
-    'bg-amber-100 text-amber-900 dark:bg-amber-400/20 dark:text-amber-100',
+    'bg-accent-soft text-accent-deep dark:bg-accent-night/20 dark:text-accent-night-soft-ink',
   emerald:
-    'bg-emerald-100 text-emerald-900 dark:bg-emerald-400/20 dark:text-emerald-100',
+    'bg-herb-soft text-herb-deep dark:bg-herb-night/20 dark:text-herb-night-soft-ink',
   rose:
-    'bg-rose-100 text-rose-900 dark:bg-rose-400/20 dark:text-rose-100',
+    'bg-danger-soft text-danger-deep dark:bg-danger-night/20 dark:text-danger-night-soft-ink',
   glass:
-    'border border-white/15 bg-stone-950/55 text-stone-100 backdrop-blur-md',
+    'border border-white/15 bg-ink/55 text-surface backdrop-blur-md',
 }
 
 const chipClass = computed(() =>

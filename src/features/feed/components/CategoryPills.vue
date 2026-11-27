@@ -28,11 +28,11 @@ const pills: { value: CategoryFilter; label: string }[] = [
       :key="pill.value"
       type="button"
       :aria-pressed="modelValue === pill.value"
-      class="h-11 shrink-0 snap-start rounded-full border px-4 text-sm font-medium whitespace-nowrap transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-600 focus-visible:ring-offset-2 focus-visible:ring-offset-stone-50 dark:focus-visible:ring-amber-400 dark:focus-visible:ring-offset-zinc-950"
+      class="h-11 shrink-0 snap-start rounded-full border px-4 text-sm font-medium whitespace-nowrap transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-surface dark:focus-visible:ring-accent-night dark:focus-visible:ring-offset-night"
       :class="
         modelValue === pill.value
-          ? 'border-transparent bg-amber-700 text-white shadow-sm dark:bg-amber-500 dark:text-zinc-950 dark:shadow-glow'
-          : 'border-stone-300 bg-white text-stone-700 hover:bg-stone-100 dark:border-zinc-700 dark:bg-zinc-800 dark:text-zinc-200 dark:hover:bg-zinc-700'
+          ? 'border-transparent bg-accent-strong text-white shadow-sm dark:bg-accent-night dark:text-night dark:shadow-glow'
+          : 'border-line-strong bg-surface text-ink-muted hover:bg-surface-alt dark:border-night-line-strong dark:bg-night-card dark:text-night-ink dark:hover:bg-night-card-hover'
       "
       @click="$emit('update:modelValue', pill.value)"
     >

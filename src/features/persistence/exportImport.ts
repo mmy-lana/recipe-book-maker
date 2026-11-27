@@ -102,7 +102,16 @@ export function describeImport(payload: RecipeBookExport, existingIds: Set<strin
     if (existingIds.has(recipe.id)) updateCount += 1
     else newCount += 1
   }
-  const parts: string[] = [`${newCount} new recipe${newCount === 1 ? '' : 's'}`]
-  if (updateCount > 0) parts.push(`${updateCount} will update an existing recipe`)
-  return `Import ${payload.recipes.length} recipes? ${parts.join(', ')}.`
+  const total = payload.recipes.length
+  const parts: string[] = [
+    `${newCount} new recipe${newCount === 1 ? '' : 's'}`,
+  ]
+  if (updateCount > 0) {
+    parts.push(
+      updateCount === 1
+        ? '1 will update an existing recipe'
+        : `${updateCount} will update existing recipes`,
+    )
+  }
+  return `Import ${total} recipe${total === 1 ? '' : 's'}? ${parts.join(', ')}.`
 }

@@ -47,19 +47,19 @@ function moveDown(index: number): void {
 
 <template>
   <div class="w-full min-w-0">
-    <h3 class="mb-1 font-display text-lg text-stone-900 dark:text-zinc-100">
+    <h2 class="mb-1 font-display text-lg text-ink dark:text-night-ink">
       Directions
-    </h3>
+    </h2>
 
     <ul class="flex flex-col gap-2.5">
       <li
         v-for="(step, index) in props.steps"
         :key="step.id"
-        class="rounded-xl border border-stone-200 bg-white p-3 shadow-sm dark:border-zinc-700/70 dark:bg-zinc-800"
+        class="rounded-xl border border-line bg-surface p-3 shadow-sm dark:border-night-line-strong/70 dark:bg-night-card"
       >
         <div class="flex items-start gap-2">
           <span
-            class="mt-2.5 flex size-6 shrink-0 items-center justify-center rounded-full bg-stone-100 text-xs font-bold text-stone-600 dark:bg-zinc-700 dark:text-zinc-300"
+            class="mt-2.5 flex size-6 shrink-0 items-center justify-center rounded-full bg-surface-alt text-xs font-bold text-ink-muted dark:bg-night-card-hover dark:text-night-muted"
             aria-hidden="true"
           >
             {{ index + 1 }}
@@ -72,11 +72,11 @@ function moveDown(index: number): void {
               :value="step.text"
               autocomplete="off"
               placeholder="Describe this step…"
-              class="w-full resize-y rounded-xl border border-stone-300 bg-white px-3 py-2.5 text-sm text-stone-900 shadow-sm transition-colors duration-150 placeholder:text-stone-400 focus:outline-none focus:ring-2 focus:ring-amber-600 focus:ring-offset-2 focus:ring-offset-stone-50 dark:border-zinc-700 dark:bg-zinc-800 dark:text-zinc-100 dark:placeholder:text-zinc-500 dark:focus:ring-amber-400 dark:focus:ring-offset-zinc-950"
+              class="w-full resize-y rounded-xl border border-line-strong bg-surface px-3 py-2.5 text-sm text-ink shadow-sm transition-colors duration-150 placeholder:text-ink-subtle focus:outline-none focus:ring-2 focus:ring-accent focus:ring-offset-2 focus:ring-offset-surface dark:border-night-line-strong dark:bg-night-card dark:text-night-ink dark:placeholder:text-night-subtle dark:focus:ring-accent-night dark:focus:ring-offset-night"
               @input="(event) => updateText(index, (event.target as HTMLTextAreaElement).value)"
             />
           </label>
-          <div class="flex shrink-0 flex-col gap-1 border-l border-stone-200 pl-1 dark:border-zinc-700">
+          <div class="flex shrink-0 flex-col gap-1 border-l border-line pl-1 dark:border-night-line-strong">
             <BaseIconButton
               :label="`Move step ${index + 1} up`"
               :disabled="index === 0"

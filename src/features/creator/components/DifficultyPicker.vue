@@ -18,7 +18,7 @@ const labels: Record<Difficulty, string> = {
 
 <template>
   <fieldset>
-    <legend class="mb-2 text-sm font-medium text-stone-700 dark:text-zinc-300">
+    <legend class="mb-2 text-sm font-medium text-ink-muted dark:text-night-muted">
       Difficulty
     </legend>
     <div class="grid w-full grid-cols-3 gap-2">
@@ -36,11 +36,11 @@ const labels: Record<Difficulty, string> = {
           @change="$emit('update:modelValue', difficulty)"
         />
         <span
-          class="flex h-11 w-full items-center justify-center rounded-lg border text-sm font-medium transition-colors duration-150 peer-focus-visible:outline-none peer-focus-visible:ring-2 peer-focus-visible:ring-amber-600 peer-focus-visible:ring-offset-2 peer-focus-visible:ring-offset-stone-50 dark:peer-focus-visible:ring-amber-400 dark:peer-focus-visible:ring-offset-zinc-950"
+          class="flex h-11 w-full items-center justify-center rounded-lg border text-sm font-medium transition-colors duration-150 peer-focus-visible:outline-none peer-focus-visible:ring-2 peer-focus-visible:ring-accent peer-focus-visible:ring-offset-2 peer-focus-visible:ring-offset-surface dark:peer-focus-visible:ring-accent-night dark:peer-focus-visible:ring-offset-night"
           :class="
             modelValue === difficulty
-              ? 'border-transparent bg-emerald-700 text-white shadow-sm dark:bg-emerald-400 dark:text-zinc-950 dark:shadow-glow-emerald'
-              : 'border-stone-300 bg-white text-stone-700 hover:bg-stone-100 dark:border-zinc-700 dark:bg-zinc-800 dark:text-zinc-200 dark:hover:bg-zinc-700'
+              ? 'border-transparent bg-herb text-white shadow-sm dark:bg-herb-night dark:text-night dark:shadow-glow-herb'
+              : 'border-line-strong bg-surface text-ink-muted hover:bg-surface-alt dark:border-night-line-strong dark:bg-night-card dark:text-night-ink dark:hover:bg-night-card-hover'
           "
         >
           {{ labels[difficulty] }}

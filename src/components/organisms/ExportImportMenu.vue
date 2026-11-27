@@ -4,7 +4,7 @@ import { BookDown, BookUp, MoreHorizontal, Printer } from 'lucide-vue-next'
 import BaseIconButton from '@/components/atoms/BaseIconButton.vue'
 import { useFocusTrap } from '@/composables/useFocusTrap'
 
-const props = defineProps<{
+defineProps<{
   /** Number of recipes that would be exported — used in the menu item hint. */
   recipeCount: number
 }>()
@@ -49,7 +49,9 @@ function onPrintBook(): void {
 }
 
 function onDocumentPointerDown(event: PointerEvent): void {
-  if (!menuRoot.value?.contains(event.target as Node)) close()
+  // Only react while the menu is open; close() restores focus and must never
+  // steal it (and scroll the page) on unrelated clicks.
+  if (open.value && !menuRoot.value?.contains(event.target as Node)) close()
 }
 
 document.addEventListener('pointerdown', onDocumentPointerDown, true)
@@ -57,7 +59,7 @@ onBeforeUnmount(() => {
   document.removeEventListener('pointerdown', onDocumentPointerDown, true)
 })
 
-const { container } = useFocusTrap(panel, { onEscape: close })
+useFocusTrap(panel, { onEscape: close })
 </script>
 
 <template>
@@ -74,37 +76,37 @@ const { container } = useFocusTrap(panel, { onEscape: close })
     <div
       v-if="open"
       ref="panel"
-      class="absolute right-0 top-12 z-40 w-72 origin-top-right rounded-2xl border border-stone-200 bg-white p-1.5 shadow-card motion-safe:animate-scale-in md:top-14 dark:border-zinc-700 dark:bg-zinc-800 dark:shadow-card-dark"
+      class="absolute right-0 top-12 z-40 w-72 origin-top-right rounded-2xl border border-line bg-surface p-1.5 shadow-card motion-safe:animate-scale-in md:top-14 dark:border-night-line-strong dark:bg-night-card dark:shadow-card-dark"
     >
-      <p class="px-3 pb-1 pt-2 text-xs font-semibold uppercase tracking-wide text-stone-400 dark:text-zinc-500">
+      <p class="px-3 pb-1 pt-2 text-xs font-semibold uppercase tracking-wide text-ink-subtle dark:text-night-subtle">
         Recipe book
       </p>
       <div class="flex flex-col items-stretch gap-0.5">
         <button
           type="button"
-          class="flex min-h-11 items-center gap-3 rounded-xl px-3 py-2 text-left text-sm font-medium text-stone-700 transition-colors duration-150 hover:bg-stone-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-600 focus-visible:ring-offset-2 focus-visible:ring-offset-stone-50 dark:text-zinc-200 dark:hover:bg-zinc-700/70 dark:focus-visible:ring-amber-400 dark:focus-visible:ring-offset-zinc-950"
+          class="flex min-h-11 items-center gap-3 rounded-xl px-3 py-2 text-left text-sm font-medium text-ink-muted transition-colors duration-150 hover:bg-surface-alt focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-surface dark:text-night-ink dark:hover:bg-night-card-hover/70 dark:focus-visible:ring-accent-night dark:focus-visible:ring-offset-night"
           @click="onExport"
         >
-          <BookDown aria-hidden="true" class="size-4 shrink-0 text-stone-400 dark:text-zinc-500" />
+          <BookDown aria-hidden="true" class="size-4 shrink-0 text-ink-subtle dark:text-night-subtle" />
           <span class="min-w-0 flex-1">Export Recipes As JSON</span>
         </button>
         <button
           type="button"
-          class="flex min-h-11 items-center gap-3 rounded-xl px-3 py-2 text-left text-sm font-medium text-stone-700 transition-colors duration-150 hover:bg-stone-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-600 focus-visible:ring-offset-2 focus-visible:ring-offset-stone-50 dark:text-zinc-200 dark:hover:bg-zinc-700/70 dark:focus-visible:ring-amber-400 dark:focus-visible:ring-offset-zinc-950"
+          class="flex min-h-11 items-center gap-3 rounded-xl px-3 py-2 text-left text-sm font-medium text-ink-muted transition-colors duration-150 hover:bg-surface-alt focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-surface dark:text-night-ink dark:hover:bg-night-card-hover/70 dark:focus-visible:ring-accent-night dark:focus-visible:ring-offset-night"
           @click="onImportClick"
         >
-          <BookUp aria-hidden="true" class="size-4 shrink-0 text-stone-400 dark:text-zinc-500" />
+          <BookUp aria-hidden="true" class="size-4 shrink-0 text-ink-subtle dark:text-night-subtle" />
           <span class="min-w-0 flex-1">Import Recipes From JSON</span>
         </button>
         <button
           type="button"
-          class="flex min-h-11 items-center gap-3 rounded-xl px-3 py-2 text-left text-sm font-medium text-stone-700 transition-colors duration-150 hover:bg-stone-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-600 focus-visible:ring-offset-2 focus-visible:ring-offset-stone-50 dark:text-zinc-200 dark:hover:bg-zinc-700/70 dark:focus-visible:ring-amber-400 dark:focus-visible:ring-offset-zinc-950"
+          class="flex min-h-11 items-center gap-3 rounded-xl px-3 py-2 text-left text-sm font-medium text-ink-muted transition-colors duration-150 hover:bg-surface-alt focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-surface dark:text-night-ink dark:hover:bg-night-card-hover/70 dark:focus-visible:ring-accent-night dark:focus-visible:ring-offset-night"
           @click="onPrintBook"
         >
-          <Printer aria-hidden="true" class="size-4 shrink-0 text-stone-400 dark:text-zinc-500" />
+          <Printer aria-hidden="true" class="size-4 shrink-0 text-ink-subtle dark:text-night-subtle" />
           <span class="min-w-0 flex-1">Print Book (PDF)</span>
           <span
-            class="text-xs font-normal tabular-nums text-stone-400 dark:text-zinc-500"
+            class="text-xs font-normal tabular-nums text-ink-subtle dark:text-night-subtle"
             aria-hidden="true"
           >
             {{ recipeCount }}
@@ -117,9 +119,10 @@ const { container } = useFocusTrap(panel, { onEscape: close })
       ref="fileInput"
       type="file"
       accept="application/json,.json"
-      class="sr-only"
+      class="sr-only min-h-6 min-w-6"
       tabindex="-1"
       aria-hidden="true"
+      aria-label="Recipe file to import"
       @change="onFileChange"
     />
   </div>

@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, onBeforeUnmount, ref } from 'vue'
-import type { Ingredient, Recipe, RecipeDraft, RecipeImage, RecipeStep } from '@/types/recipe'
+import type { Ingredient, Recipe, RecipeDraft, RecipeStep } from '@/types/recipe'
 import { createId } from '@/lib/ids'
 import BaseInput from '@/components/atoms/BaseInput.vue'
 import BaseTextarea from '@/components/atoms/BaseTextarea.vue'
@@ -353,7 +353,7 @@ function onStepsChange(value: RecipeStep[]): void {
         <div ref="ingredientHeading">
           <p
             v-if="errors.ingredients"
-            class="mb-2 text-sm text-rose-600 dark:text-rose-400"
+            class="mb-2 text-sm text-danger dark:text-danger-night"
             role="alert"
           >
             {{ errors.ingredients }}
@@ -369,7 +369,7 @@ function onStepsChange(value: RecipeStep[]): void {
         <div ref="stepHeading">
           <p
             v-if="errors.steps"
-            class="mb-2 text-sm text-rose-600 dark:text-rose-400"
+            class="mb-2 text-sm text-danger dark:text-danger-night"
             role="alert"
           >
             {{ errors.steps }}
@@ -387,7 +387,7 @@ function onStepsChange(value: RecipeStep[]): void {
 
     <!-- Sticky save bar -->
     <div
-      class="sticky bottom-0 z-30 mt-8 -mx-4 border-t border-stone-200 bg-stone-50/95 px-4 pb-[calc(env(safe-area-inset-bottom)+0.75rem)] pt-3 backdrop-blur dark:border-zinc-800 dark:bg-zinc-950/95 sm:-mx-6 sm:px-6 lg:mx-0 lg:rounded-t-2xl lg:px-0"
+      class="sticky bottom-0 z-30 mt-8 -mx-4 border-t border-line bg-surface/95 px-4 pb-[calc(env(safe-area-inset-bottom)+0.75rem)] pt-3 backdrop-blur dark:border-night-line-soft dark:bg-night/95 sm:-mx-6 sm:px-6 lg:mx-0 lg:rounded-t-2xl lg:px-0"
     >
       <div class="flex items-center justify-between gap-3">
         <BaseButton variant="secondary" @click="emit('cancel')">Cancel</BaseButton>

@@ -22,7 +22,7 @@ async function handleSave(payload: { draft: RecipeDraft; imageBlob: Blob | null 
 
 <template>
   <div class="mx-auto max-w-5xl px-3 py-8 sm:px-4 md:px-6">
-    <h1 class="mb-6 font-display text-2xl text-stone-900 sm:text-3xl dark:text-zinc-100">
+    <h1 class="mb-6 font-display text-2xl text-ink sm:text-3xl dark:text-night-ink">
       New Recipe
     </h1>
     <RecipeForm

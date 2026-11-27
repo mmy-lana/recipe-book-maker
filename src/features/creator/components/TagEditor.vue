@@ -82,18 +82,18 @@ const allowedSuggestions = computed(() =>
   <div class="w-full min-w-0">
     <label
       for="recipe-tags"
-      class="mb-1.5 block text-sm font-medium text-stone-700 dark:text-zinc-300"
+      class="mb-1.5 block text-sm font-medium text-ink-muted dark:text-night-muted"
     >
       Tags
     </label>
     <div
-      class="rounded-xl border border-stone-300 bg-white p-2 shadow-sm transition-colors duration-150 focus-within:ring-2 focus-within:ring-amber-600 focus-within:ring-offset-2 focus-within:ring-offset-stone-50 dark:border-zinc-700 dark:bg-zinc-800 dark:focus-within:ring-amber-400 dark:focus-within:ring-offset-zinc-950"
+      class="rounded-xl border border-line-strong bg-surface p-2 shadow-sm transition-colors duration-150 focus-within:ring-2 focus-within:ring-accent focus-within:ring-offset-2 focus-within:ring-offset-surface dark:border-night-line-strong dark:bg-night-card dark:focus-within:ring-accent-night dark:focus-within:ring-offset-night"
     >
       <div class="flex flex-wrap items-center gap-1.5">
         <span
           v-for="tag in props.modelValue"
           :key="tag"
-          class="inline-flex items-center gap-1 rounded-full bg-amber-100 pl-2.5 pr-1 py-0.5 text-xs font-medium text-amber-900 dark:bg-amber-400/20 dark:text-amber-100"
+          class="inline-flex items-center gap-1 rounded-full bg-accent-soft pl-2.5 pr-1 py-0.5 text-xs font-medium text-accent-deep dark:bg-accent-night/20 dark:text-accent-night-soft-ink"
         >
           {{ tag }}
           <BaseIconButton
@@ -118,7 +118,7 @@ const allowedSuggestions = computed(() =>
                 ? 'Add tag…'
                 : 'Add a tag, then press Enter…'
           "
-          class="min-h-9 min-w-24 flex-1 border-0 bg-transparent px-2 py-1 text-sm text-stone-900 placeholder:text-stone-400 focus:outline-none dark:text-zinc-100 dark:placeholder:text-zinc-500"
+          class="min-h-9 min-w-24 flex-1 border-0 bg-transparent px-2 py-1 text-sm text-ink placeholder:text-ink-subtle focus:outline-none dark:text-night-ink dark:placeholder:text-night-subtle"
           @input="onInput"
           @keydown="onKeydown"
           @blur="commitValue(inputValue)"
@@ -130,7 +130,7 @@ const allowedSuggestions = computed(() =>
     </div>
     <p
       v-if="message"
-      class="mt-1.5 text-sm text-stone-500 dark:text-zinc-400"
+      class="mt-1.5 text-sm text-ink-subtle dark:text-night-muted"
       role="status"
     >
       {{ message }}

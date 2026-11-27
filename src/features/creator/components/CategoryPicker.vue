@@ -12,7 +12,7 @@ defineEmits<{
 
 <template>
   <fieldset>
-    <legend class="mb-2 text-sm font-medium text-stone-700 dark:text-zinc-300">
+    <legend class="mb-2 text-sm font-medium text-ink-muted dark:text-night-muted">
       Category
     </legend>
     <div class="grid grid-cols-2 gap-2 sm:grid-cols-4">
@@ -30,11 +30,11 @@ defineEmits<{
           @change="$emit('update:modelValue', category)"
         />
         <span
-          class="flex h-11 w-full items-center justify-center rounded-lg border px-2 text-center text-xs font-medium transition-colors duration-150 sm:text-sm peer-focus-visible:outline-none peer-focus-visible:ring-2 peer-focus-visible:ring-amber-600 peer-focus-visible:ring-offset-2 peer-focus-visible:ring-offset-stone-50 dark:peer-focus-visible:ring-amber-400 dark:peer-focus-visible:ring-offset-zinc-950"
+          class="flex h-11 w-full items-center justify-center rounded-lg border px-2 text-center text-xs font-medium transition-colors duration-150 sm:text-sm peer-focus-visible:outline-none peer-focus-visible:ring-2 peer-focus-visible:ring-accent peer-focus-visible:ring-offset-2 peer-focus-visible:ring-offset-surface dark:peer-focus-visible:ring-accent-night dark:peer-focus-visible:ring-offset-night"
           :class="
             modelValue === category
-              ? 'border-transparent bg-amber-700 text-white shadow-sm dark:bg-amber-500 dark:text-zinc-950 dark:shadow-glow'
-              : 'border-stone-300 bg-white text-stone-700 hover:bg-stone-100 dark:border-zinc-700 dark:bg-zinc-800 dark:text-zinc-200 dark:hover:bg-zinc-700'
+              ? 'border-transparent bg-accent-strong text-white shadow-sm dark:bg-accent-night dark:text-night dark:shadow-glow'
+              : 'border-line-strong bg-surface text-ink-muted hover:bg-surface-alt dark:border-night-line-strong dark:bg-night-card dark:text-night-ink dark:hover:bg-night-card-hover'
           "
         >
           {{ CATEGORY_LABELS[category] }}

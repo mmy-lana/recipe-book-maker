@@ -1,8 +1,13 @@
 minimumReleaseAgeExclude:
   - '@types/node@26.4.1'
+  - '@eslint/config-array@0.23.7'
+  - eslint@10.16.0
 # pnpm 10+ runtime settings (read from this file instead of package.json "pnpm").
 # Approves native postinstall builds for the toolchain we actually use.
 onlyBuiltDependencies:
   - esbuild
   - rollup
   - '@tailwindcss/oxide'
+# Force transitive copies onto patched releases the advisory database accepts.
+overrides:
+  source-map-js: ^1.2.2

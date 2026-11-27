@@ -33,7 +33,7 @@ function clear(): void {
     <label for="recipe-search" class="sr-only">Search recipes</label>
     <Search
       aria-hidden="true"
-      class="pointer-events-none absolute left-3.5 top-1/2 size-4 -translate-y-1/2 text-stone-400 dark:text-zinc-500"
+      class="pointer-events-none absolute left-3.5 top-1/2 size-4 -translate-y-1/2 text-ink-subtle dark:text-night-subtle"
     />
     <input
       id="recipe-search"
@@ -43,7 +43,7 @@ function clear(): void {
       name="q"
       autocomplete="off"
       placeholder="Search titles, ingredients…"
-      class="h-11 w-full min-w-0 rounded-full border border-stone-300 bg-white pl-10 pr-12 text-sm text-stone-900 shadow-sm placeholder:text-stone-400 transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-amber-600 focus:ring-offset-2 focus:ring-offset-stone-50 dark:border-zinc-700 dark:bg-zinc-800 dark:text-zinc-100 dark:placeholder:text-zinc-500 dark:focus:ring-amber-400 dark:focus:ring-offset-zinc-950"
+      class="h-11 w-full min-w-0 rounded-full border border-line-strong bg-surface pl-10 pr-12 text-sm text-ink shadow-sm placeholder:text-ink-subtle transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-accent focus:ring-offset-2 focus:ring-offset-surface dark:border-night-line-strong dark:bg-night-card dark:text-night-ink dark:placeholder:text-night-subtle dark:focus:ring-accent-night dark:focus:ring-offset-night"
       @input="onInput"
     />
     <BaseIconButton

@@ -36,10 +36,11 @@ const visibleTags = computed(() => props.recipe.tags.slice(0, 3))
     <button
       type="button"
       class="block w-full min-w-0 rounded-card text-left focus-visible:outline-none"
+      @mousedown.prevent
       @click="$emit('open')"
     >
       <div
-        class="rbm-card-img relative w-full overflow-hidden rounded-card bg-stone-100 dark:bg-zinc-800"
+        class="rbm-card-img relative w-full overflow-hidden rounded-card bg-surface-alt dark:bg-night-card"
         :style="coverAspectStyle"
       >
         <!-- Resolved image -->
@@ -55,13 +56,14 @@ const visibleTags = computed(() => props.recipe.tags.slice(0, 3))
         <!-- Image known but still loading from storage -->
         <div
           v-else-if="props.recipe.image"
-          class="absolute inset-0 animate-pulse bg-stone-200/70 dark:bg-zinc-700/60"
+          class="absolute inset-0 animate-pulse bg-surface-sunken/70 dark:bg-night-card-hover/60"
           aria-hidden="true"
         />
         <!-- Typographic cover fallback (no image reference) -->
+        <!-- pb-16 keeps the cover title clear of the hover action strip. -->
         <div
           v-else
-          class="flex h-full w-full flex-col justify-between bg-amber-100 p-4 text-amber-950 dark:bg-zinc-800 dark:text-amber-100"
+          class="flex h-full w-full flex-col justify-between bg-accent-soft p-4 pb-16 text-accent-deep dark:bg-night-card dark:text-accent-night-soft-ink"
         >
           <BaseBadge tone="amber" class="self-start">
             {{ categoryLabel }}
@@ -85,7 +87,7 @@ const visibleTags = computed(() => props.recipe.tags.slice(0, 3))
 
       <div class="px-1 pb-1 pt-3">
         <h3
-          class="line-clamp-2 font-display text-lg leading-snug text-balance text-stone-900 dark:text-zinc-100"
+          class="line-clamp-2 font-display text-lg leading-snug text-balance text-ink dark:text-night-ink"
         >
           {{ props.recipe.title }}
         </h3>
@@ -98,13 +100,15 @@ const visibleTags = computed(() => props.recipe.tags.slice(0, 3))
     </button>
 
     <!-- Desktop hover / keyboard overlay (hidden from coarse pointers) -->
+    <!-- The overlay stays click-through so the cover opens the recipe; only
+         the action buttons capture pointer events while the overlay shows. -->
     <div
-      class="rbm-card-overlay pointer-events-none absolute inset-x-0 top-0 z-10 overflow-hidden rounded-card opacity-0 transition-opacity duration-150 group-hover:pointer-events-auto group-hover:opacity-100 group-focus-within:pointer-events-auto group-focus-within:opacity-100 [@media(hover:none)]:hidden"
+      class="rbm-card-overlay pointer-events-none absolute inset-x-0 top-0 z-10 overflow-hidden rounded-card opacity-0 transition-opacity duration-150 group-hover:opacity-100 group-focus-within:opacity-100 [@media(hover:none)]:hidden"
       :style="coverAspectStyle"
       data-print="hide"
     >
       <div
-        class="flex h-full w-full flex-col justify-end bg-gradient-to-t from-zinc-950/75 via-zinc-950/25 to-transparent p-2.5"
+        class="flex h-full w-full flex-col justify-end bg-gradient-to-t from-ink/75 via-ink/25 to-transparent p-2.5"
       >
         <div class="flex items-end justify-between gap-2">
           <div
@@ -115,7 +119,9 @@ const visibleTags = computed(() => props.recipe.tags.slice(0, 3))
               {{ tag }}
             </BaseBadge>
           </div>
-          <div class="ml-auto flex shrink-0 items-center gap-1.5">
+          <div
+            class="ml-auto flex shrink-0 items-center gap-1.5 group-hover:pointer-events-auto group-focus-within:pointer-events-auto"
+          >
             <BaseIconButton
               :label="
                 props.recipe.favorite

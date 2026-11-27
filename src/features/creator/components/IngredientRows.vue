@@ -61,15 +61,15 @@ function moveDown(index: number): void {
 
 <template>
   <div class="w-full min-w-0">
-    <h3 class="mb-1 font-display text-lg text-stone-900 dark:text-zinc-100">
+    <h2 class="mb-1 font-display text-lg text-ink dark:text-night-ink">
       Ingredients
-    </h3>
+    </h2>
 
     <ul class="flex flex-col gap-2.5">
       <li
         v-for="(ingredient, index) in props.ingredients"
         :key="ingredient.id"
-        class="rounded-xl border border-stone-200 bg-white p-3 shadow-sm dark:border-zinc-700/70 dark:bg-zinc-800"
+        class="rounded-xl border border-line bg-surface p-3 shadow-sm dark:border-night-line-strong/70 dark:bg-night-card"
       >
         <div class="grid gap-2 sm:grid-cols-[74px_78px_1fr_auto] sm:items-center">
           <label :for="`ingredient-amount-${index}`" class="w-full">
@@ -83,7 +83,7 @@ function moveDown(index: number): void {
               :value="ingredient.amount === null ? '' : ingredient.amount"
               autocomplete="off"
               placeholder="1.5"
-              class="no-spinner h-11 w-full rounded-xl border border-stone-300 bg-white px-3 text-center text-sm text-stone-900 shadow-sm transition-colors duration-150 placeholder:text-stone-400 focus:outline-none focus:ring-2 focus:ring-amber-600 focus:ring-offset-2 focus:ring-offset-stone-50 dark:border-zinc-700 dark:bg-zinc-800 dark:text-zinc-100 dark:placeholder:text-zinc-500 dark:focus:ring-amber-400 dark:focus:ring-offset-zinc-950"
+              class="no-spinner h-11 w-full rounded-xl border border-line-strong bg-surface px-3 text-center text-sm text-ink shadow-sm transition-colors duration-150 placeholder:text-ink-subtle focus:outline-none focus:ring-2 focus:ring-accent focus:ring-offset-2 focus:ring-offset-surface dark:border-night-line-strong dark:bg-night-card dark:text-night-ink dark:placeholder:text-night-subtle dark:focus:ring-accent-night dark:focus:ring-offset-night"
               @input="(event) => updateAmount(index, (event.target as HTMLInputElement).value)"
             />
           </label>
@@ -96,7 +96,7 @@ function moveDown(index: number): void {
               autocomplete="off"
               list="common-units"
               placeholder="g"
-              class="h-11 w-full rounded-xl border border-stone-300 bg-white px-3 text-sm text-stone-900 shadow-sm transition-colors duration-150 placeholder:text-stone-400 focus:outline-none focus:ring-2 focus:ring-amber-600 focus:ring-offset-2 focus:ring-offset-stone-50 dark:border-zinc-700 dark:bg-zinc-800 dark:text-zinc-100 dark:placeholder:text-zinc-500 dark:focus:ring-amber-400 dark:focus:ring-offset-zinc-950"
+              class="h-11 w-full rounded-xl border border-line-strong bg-surface px-3 text-sm text-ink shadow-sm transition-colors duration-150 placeholder:text-ink-subtle focus:outline-none focus:ring-2 focus:ring-accent focus:ring-offset-2 focus:ring-offset-surface dark:border-night-line-strong dark:bg-night-card dark:text-night-ink dark:placeholder:text-night-subtle dark:focus:ring-accent-night dark:focus:ring-offset-night"
               @input="(event) => updateUnit(index, (event.target as HTMLInputElement).value)"
             />
           </label>
@@ -108,7 +108,7 @@ function moveDown(index: number): void {
               :value="ingredient.name"
               autocomplete="off"
               placeholder="Ingredient name…"
-              class="h-11 w-full rounded-xl border border-stone-300 bg-white px-3 text-sm text-stone-900 shadow-sm transition-colors duration-150 placeholder:text-stone-400 focus:outline-none focus:ring-2 focus:ring-amber-600 focus:ring-offset-2 focus:ring-offset-stone-50 dark:border-zinc-700 dark:bg-zinc-800 dark:text-zinc-100 dark:placeholder:text-zinc-500 dark:focus:ring-amber-400 dark:focus:ring-offset-zinc-950"
+              class="h-11 w-full rounded-xl border border-line-strong bg-surface px-3 text-sm text-ink shadow-sm transition-colors duration-150 placeholder:text-ink-subtle focus:outline-none focus:ring-2 focus:ring-accent focus:ring-offset-2 focus:ring-offset-surface dark:border-night-line-strong dark:bg-night-card dark:text-night-ink dark:placeholder:text-night-subtle dark:focus:ring-accent-night dark:focus:ring-offset-night"
               @input="(event) => updateName(index, (event.target as HTMLInputElement).value)"
             />
           </label>

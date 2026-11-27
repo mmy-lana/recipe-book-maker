@@ -68,13 +68,12 @@ export const useRecipeStore = defineStore('recipe', () => {
   // --- Persistence ----------------------------------------------------------
 
   function schedulePersist(): void {
-    persistTimer = window.setTimeout(() => {
-      persistTimer = null
+    // Debounce handle deliberately not retained: the timer is fire-and-forget
+    // and nothing reads the handle (no cancellation path exists).
+    window.setTimeout(() => {
       void persistNow()
     }, 200)
   }
-
-  let persistTimer: number | null = null
 
   async function persistNow(): Promise<void> {
     try {

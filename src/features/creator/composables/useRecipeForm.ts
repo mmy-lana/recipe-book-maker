@@ -1,5 +1,5 @@
 import { computed, onScopeDispose, ref, toValue, type MaybeRefOrGetter } from 'vue'
-import { onBeforeRouteLeave, useRouter, type RouteLocationNormalized } from 'vue-router'
+import { onBeforeRouteLeave, type RouteLocationNormalized } from 'vue-router'
 import type { Recipe, RecipeDraft } from '@/types/recipe'
 import { useRecipeStore } from '@/features/persistence/recipeStore'
 import { useUiStore } from '@/features/persistence/uiStore'
@@ -16,7 +16,6 @@ export function useRecipeForm(options: {
 }) {
   const recipeStore = useRecipeStore()
   const uiStore = useUiStore()
-  const router = useRouter()
 
   const dirty = ref(false)
   const saving = ref(false)

@@ -13,7 +13,7 @@ const label = computed(() =>
 <template>
   <p
     aria-live="polite"
-    class="text-sm tabular-nums text-stone-500 dark:text-zinc-400"
+    class="text-sm tabular-nums text-ink-subtle dark:text-night-muted"
   >
     {{ label }}
   </p>

@@ -47,10 +47,11 @@ function handleImportFile(file: File): void {
       tone: 'default',
       onConfirm: async () => {
         const { imported, updated } = await recipeStore.importFromPayload(payload)
-        uiStore.pushToast(
-          'success',
-          `Imported ${imported}, updated ${updated}${skipped > 0 ? `, skipped ${skipped} invalid` : ''}.`,
-        )
+        const summaryParts: string[] = []
+        if (imported > 0) summaryParts.push(`${imported} new recipe${imported === 1 ? '' : 's'} added`)
+        if (updated > 0) summaryParts.push(`${updated} recipe${updated === 1 ? '' : 's'} updated`)
+        if (skipped > 0) summaryParts.push(`${skipped} invalid entr${skipped === 1 ? 'y' : 'ies'} skipped`)
+        uiStore.pushToast('success', `Import complete: ${summaryParts.join(', ')}.`)
       },
     })
   }
@@ -72,7 +73,7 @@ function handlePrintBook(): void {
   <div class="min-h-svh overflow-x-hidden">
     <a
       href="#main"
-      class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-full focus:bg-amber-700 focus:px-4 focus:py-2 focus:text-white focus:shadow-card"
+      class="sr-only min-h-6 min-w-6 focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-full focus:bg-accent-strong focus:px-4 focus:py-2 focus:text-white focus:shadow-card"
     >
       Skip to recipes
     </a>

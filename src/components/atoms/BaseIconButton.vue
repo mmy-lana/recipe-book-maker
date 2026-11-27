@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed } from 'vue'
+import { computed, ref } from 'vue'
 
 const props = withDefaults(
   defineProps<{
@@ -19,26 +19,33 @@ const props = withDefaults(
 )
 
 const ACTIVE_CLASSES =
-  'bg-amber-700 text-white hover:bg-amber-600 dark:bg-amber-500 dark:text-zinc-950 dark:hover:bg-amber-400 dark:shadow-glow'
+  'bg-accent-strong text-white hover:bg-accent dark:bg-accent-night dark:text-night dark:hover:bg-accent-night dark:shadow-glow'
 
 const variantClasses: Record<NonNullable<typeof props.variant>, string> = {
   ghost:
-    'text-stone-600 hover:bg-stone-200/70 hover:text-stone-900 dark:text-zinc-300 dark:hover:bg-zinc-700/60 dark:hover:text-zinc-100',
+    'text-ink-muted hover:bg-surface-sunken/70 hover:text-ink dark:text-night-muted dark:hover:bg-night-card-hover/60 dark:hover:text-night-ink',
   primary:
-    'bg-amber-700 text-white hover:bg-amber-600 dark:bg-amber-500 dark:text-zinc-950 dark:hover:bg-amber-400',
+    'bg-accent-strong text-white hover:bg-accent dark:bg-accent-night dark:text-night dark:hover:bg-accent-night',
   secondary:
-    'border border-stone-300 bg-white text-stone-700 hover:bg-stone-100 dark:border-zinc-700 dark:bg-zinc-800 dark:text-zinc-200 dark:hover:bg-zinc-700',
+    'border border-line-strong bg-surface text-ink-muted hover:bg-surface-alt dark:border-night-line-strong dark:bg-night-card dark:text-night-ink dark:hover:bg-night-card-hover',
   danger:
-    'text-rose-600 hover:bg-rose-100 hover:text-rose-700 dark:text-rose-300 dark:hover:bg-rose-400/15 dark:hover:text-rose-200',
+    'text-danger hover:bg-danger-soft hover:text-danger-strong dark:text-danger-night dark:hover:bg-danger-night/15 dark:hover:text-danger-night-soft-ink',
   light:
-    'bg-white/95 text-stone-800 shadow-sm hover:bg-white dark:bg-zinc-800/95 dark:text-zinc-100 dark:hover:bg-zinc-700',
+    'bg-surface/95 text-ink shadow-sm hover:bg-surface dark:bg-night-card/95 dark:text-night-ink dark:hover:bg-night-card-hover',
 }
+
+const buttonEl = ref<HTMLButtonElement | null>(null)
+
+/** Mirrors BaseInput: parent template refs target this component, not the inner button. */
+defineExpose({
+  focus: () => buttonEl.value?.focus(),
+})
 
 const iconClass = computed(() =>
   [
     'inline-flex size-11 shrink-0 items-center justify-center rounded-full',
     'transition-colors duration-150',
-    'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-600 focus-visible:ring-offset-2 focus-visible:ring-offset-stone-50 dark:focus-visible:ring-amber-400 dark:focus-visible:ring-offset-zinc-950',
+    'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-surface dark:focus-visible:ring-accent-night dark:focus-visible:ring-offset-night',
     'disabled:cursor-not-allowed disabled:opacity-50',
     props.active ? ACTIVE_CLASSES : variantClasses[props.variant],
   ].join(' '),
@@ -47,6 +54,7 @@ const iconClass = computed(() =>
 
 <template>
   <button
+    ref="buttonEl"
     :type="props.type"
     :class="iconClass"
     :disabled="props.disabled"

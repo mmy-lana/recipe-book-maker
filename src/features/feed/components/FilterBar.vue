@@ -56,20 +56,20 @@ const activeFilterCount = computed(
         />
       </div>
 
-      <div class="rounded-2xl bg-white/70 dark:bg-zinc-900/40 lg:bg-transparent lg:dark:bg-transparent">
+      <div class="rounded-2xl bg-surface/70 dark:bg-night-alt/40 lg:bg-transparent lg:dark:bg-transparent">
         <button
           type="button"
-          class="flex h-11 items-center justify-between gap-2 rounded-xl px-3 text-sm font-medium text-stone-700 transition-colors duration-150 hover:bg-stone-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-600 focus-visible:ring-offset-2 focus-visible:ring-offset-stone-50 dark:text-zinc-200 dark:hover:bg-zinc-700/70 dark:focus-visible:ring-amber-400 dark:focus-visible:ring-offset-zinc-950"
+          class="flex h-11 items-center justify-between gap-2 rounded-xl px-3 text-sm font-medium text-ink-muted transition-colors duration-150 hover:bg-surface-alt focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-surface dark:text-night-ink dark:hover:bg-night-card-hover/70 dark:focus-visible:ring-accent-night dark:focus-visible:ring-offset-night"
           :aria-expanded="tagsOpen"
           aria-controls="tag-filters"
           @click="tagsOpen = !tagsOpen"
         >
           <span class="inline-flex items-center gap-2">
-            <ListFilter aria-hidden="true" class="size-4 text-stone-400 dark:text-zinc-500" />
+            <ListFilter aria-hidden="true" class="size-4 text-ink-subtle dark:text-night-subtle" />
             Tags
             <span
               v-if="activeFilterCount > 0"
-              class="rounded-full bg-amber-700 px-1.5 py-0.5 text-xs font-semibold tabular-nums text-white dark:bg-amber-500 dark:text-zinc-950"
+              class="rounded-full bg-accent-strong px-1.5 py-0.5 text-xs font-semibold tabular-nums text-white dark:bg-accent-night dark:text-night"
               aria-hidden="true"
             >
               {{ activeFilterCount }}
@@ -77,12 +77,12 @@ const activeFilterCount = computed(
           </span>
           <ChevronDown
             aria-hidden="true"
-            class="size-4 text-stone-400 transition-transform duration-150 dark:text-zinc-500"
+            class="size-4 text-ink-subtle transition-transform duration-150 dark:text-night-subtle"
             :class="tagsOpen ? 'rotate-180' : ''"
           />
         </button>
         <div v-if="tagsOpen" id="tag-filters" class="pt-2">
-          <div class="rounded-2xl border border-stone-200 bg-white/95 p-3 shadow-card dark:border-zinc-700/70 dark:bg-zinc-800/95">
+          <div class="rounded-2xl border border-line bg-surface/95 p-3 shadow-card dark:border-night-line-strong/70 dark:bg-night-card/95">
             <TagFilter
               :tags="props.availableTags"
               :selected="props.selectedTags"

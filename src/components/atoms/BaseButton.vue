@@ -21,20 +21,20 @@ const props = withDefaults(
 
 const variantClasses: Record<NonNullable<typeof props.variant>, string> = {
   primary:
-    'border-transparent bg-amber-700 text-white shadow-sm hover:bg-amber-600 active:bg-amber-800 dark:bg-amber-500 dark:text-zinc-950 dark:hover:bg-amber-400 dark:active:bg-amber-300',
+    'border-transparent bg-accent-strong text-white shadow-sm hover:bg-accent active:bg-accent-strong dark:bg-accent-night dark:text-night dark:hover:bg-accent-night dark:active:bg-accent-night-soft',
   secondary:
-    'border-stone-300 bg-white text-stone-900 shadow-sm hover:bg-stone-100 active:bg-stone-200 dark:border-zinc-700 dark:bg-zinc-800 dark:text-zinc-100 dark:hover:bg-zinc-700 dark:active:bg-zinc-600',
+    'border-line-strong bg-surface text-ink shadow-sm hover:bg-surface-alt active:bg-surface-sunken dark:border-night-line-strong dark:bg-night-card dark:text-night-ink dark:hover:bg-night-card-hover dark:active:bg-night-subtle',
   danger:
-    'border-transparent bg-rose-700 text-white shadow-sm hover:bg-rose-600 active:bg-rose-800 dark:bg-rose-400 dark:text-zinc-950 dark:hover:bg-rose-300 dark:active:bg-rose-200',
+    'border-transparent bg-danger-strong text-white shadow-sm hover:bg-danger active:bg-danger-deep dark:bg-danger-night dark:text-night dark:hover:bg-danger-night-strong dark:active:bg-danger-night-soft',
   ghost:
-    'border-transparent bg-transparent text-stone-700 hover:bg-stone-200/70 active:bg-stone-200 dark:text-zinc-300 dark:hover:bg-zinc-700/60 dark:active:bg-zinc-700',
+    'border-transparent bg-transparent text-ink-muted hover:bg-surface-sunken/70 active:bg-surface-sunken dark:text-night-muted dark:hover:bg-night-card-hover/60 dark:active:bg-night-card-hover',
 }
 
 const buttonClass = computed(() =>
   [
     'relative inline-flex min-h-11 items-center justify-center gap-2 rounded-full border px-4 py-2 text-sm font-semibold',
     'transition-colors duration-150',
-    'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-600 focus-visible:ring-offset-2 focus-visible:ring-offset-stone-50 dark:focus-visible:ring-amber-400 dark:focus-visible:ring-offset-zinc-950',
+    'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-surface dark:focus-visible:ring-accent-night dark:focus-visible:ring-offset-night',
     'disabled:cursor-not-allowed disabled:opacity-60',
     variantClasses[props.variant],
     props.block ? 'w-full' : '',

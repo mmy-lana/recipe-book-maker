@@ -17,7 +17,7 @@ const difficultyLabel = computed(
 
 <template>
   <div class="min-w-0">
-    <p class="text-pretty text-sm leading-6 text-stone-600 dark:text-zinc-400">
+    <p class="text-pretty text-sm leading-6 text-ink-muted dark:text-night-muted">
       {{ props.recipe.description }}
     </p>
 

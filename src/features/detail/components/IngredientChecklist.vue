@@ -45,7 +45,7 @@ function amountText(ingredient: Ingredient): string {
 <template>
   <section aria-label="Ingredients checklist" class="print-checklist min-w-0">
     <div class="flex items-center justify-between gap-3">
-      <h3 class="font-display text-lg text-stone-900 dark:text-zinc-100">
+      <h3 class="font-display text-lg text-ink dark:text-night-ink">
         Ingredients
       </h3>
       <BaseButton
@@ -59,7 +59,7 @@ function amountText(ingredient: Ingredient): string {
       </BaseButton>
     </div>
 
-    <ul class="mt-1 divide-y divide-stone-100 dark:divide-zinc-800">
+    <ul class="mt-1 divide-y divide-surface-alt dark:divide-night-line">
       <li v-for="(ingredient, index) in props.ingredients" :key="ingredient.id">
         <BaseCheckbox
           :id="`detail-ingredient-${index}`"
@@ -69,13 +69,13 @@ function amountText(ingredient: Ingredient): string {
           @update:model-value="toggle(ingredient.id)"
         >
           <template v-if="ingredient.amount === null">
-            <em class="not-italic text-stone-400 dark:text-zinc-500">to taste</em>
+            <em class="not-italic text-ink-subtle dark:text-night-subtle">to taste</em>
             <span class="ml-1">{{ ingredient.name }}</span>
           </template>
           <template v-else>
             <strong class="font-semibold tabular-nums">{{ amountText(ingredient) }}</strong>
             <template v-if="ingredient.unit !== ''">
-              <span class="ml-1 text-stone-500 dark:text-zinc-400">{{ ingredient.unit }}</span>
+              <span class="ml-1 text-ink-subtle dark:text-night-muted">{{ ingredient.unit }}</span>
             </template>
             <span class="ml-1">{{ ingredient.name }}</span>
           </template>

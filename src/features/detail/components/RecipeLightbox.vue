@@ -26,7 +26,7 @@ const emit = defineEmits<{
 const multiplier = ref(1)
 const panel = ref<HTMLElement | null>(null)
 
-const { container } = useFocusTrap(panel, {
+useFocusTrap(panel, {
   onEscape: () => emit('close'),
 })
 
@@ -49,7 +49,7 @@ function onBackdropClick(event: MouseEvent): void {
   <Teleport to="body">
     <div class="fixed inset-0 z-[60] overflow-hidden md:flex md:items-center md:justify-center md:p-6">
       <div
-        class="absolute inset-0 bg-zinc-950/60 backdrop-blur-[2px] dark:bg-zinc-950/75"
+        class="absolute inset-0 bg-ink/60 backdrop-blur-[2px] dark:bg-night/75"
         @click="onBackdropClick"
       />
       <section
@@ -57,10 +57,10 @@ function onBackdropClick(event: MouseEvent): void {
         role="dialog"
         aria-modal="true"
         aria-labelledby="recipe-lightbox-title"
-        class="print-article relative flex h-full w-full flex-col overflow-hidden bg-white shadow-card motion-safe:animate-scale-in dark:bg-zinc-900 dark:shadow-card-dark md:h-auto md:max-h-[88svh] md:max-w-2xl md:rounded-3xl lg:max-w-5xl"
+        class="print-article relative flex h-full w-full flex-col overflow-hidden bg-surface shadow-card motion-safe:animate-scale-in dark:bg-night-alt dark:shadow-card-dark md:h-auto md:max-h-[88svh] md:max-w-2xl md:rounded-3xl lg:max-w-5xl"
       >
         <!-- Sticky top bar -->
-        <header class="sticky top-0 z-20 flex items-center gap-1 border-b border-stone-200 bg-white/95 px-2 py-1 backdrop-blur dark:border-zinc-800 dark:bg-zinc-900/95">
+        <div class="sticky top-0 z-20 flex items-center gap-1 border-b border-line bg-surface/95 px-2 py-1 backdrop-blur dark:border-night-line-soft dark:bg-night-alt/95">
           <BaseIconButton
             :label="
               props.recipe.favorite
@@ -75,7 +75,7 @@ function onBackdropClick(event: MouseEvent): void {
           </BaseIconButton>
           <h2
             id="recipe-lightbox-title"
-            class="min-w-0 flex-1 truncate px-1 font-display text-lg text-stone-900 dark:text-zinc-100"
+            class="min-w-0 flex-1 truncate px-1 font-display text-lg text-ink dark:text-night-ink"
           >
             {{ props.recipe.title }}
           </h2>
@@ -85,7 +85,7 @@ function onBackdropClick(event: MouseEvent): void {
           <BaseIconButton label="Close Recipe" data-print="hide" @click="emit('close')">
             <X aria-hidden="true" class="size-5" />
           </BaseIconButton>
-        </header>
+        </div>
 
         <!-- Scrollable body -->
         <div
@@ -93,7 +93,7 @@ function onBackdropClick(event: MouseEvent): void {
         >
           <!-- Photo column -->
           <div
-            class="relative w-full bg-stone-100 dark:bg-zinc-800 lg:col-span-2 lg:overflow-y-auto lg:overscroll-contain"
+            class="relative w-full bg-surface-alt dark:bg-night-card lg:col-span-2 lg:overflow-y-auto lg:overscroll-contain"
           >
             <img
               v-if="props.imageSrc && props.recipe.image"
@@ -105,12 +105,12 @@ function onBackdropClick(event: MouseEvent): void {
             />
             <div
               v-else-if="props.recipe.image"
-              class="aspect-[4/5] w-full animate-pulse bg-stone-200/70 dark:bg-zinc-700/60"
+              class="aspect-[4/5] w-full animate-pulse bg-surface-sunken/70 dark:bg-night-card-hover/60"
               aria-hidden="true"
             />
             <div
               v-else
-              class="flex aspect-[4/5] w-full flex-col justify-between bg-amber-100 p-6 text-amber-950 dark:bg-zinc-800 dark:text-amber-100"
+              class="flex aspect-[4/5] w-full flex-col justify-between bg-accent-soft p-6 text-accent-deep dark:bg-night-card dark:text-accent-night-soft-ink"
             >
               <span class="text-xs font-semibold uppercase tracking-wide opacity-70">
                 No cover photo
@@ -127,7 +127,7 @@ function onBackdropClick(event: MouseEvent): void {
 
             <section
               aria-labelledby="shopping-heading"
-              class="rounded-2xl border border-stone-200 bg-stone-50/70 p-4 dark:border-zinc-800 dark:bg-zinc-800/40"
+              class="rounded-2xl border border-line bg-surface/70 p-4 dark:border-night-line-soft dark:bg-night-card/40"
             >
               <h3 id="shopping-heading" class="sr-only">
                 Shopping list and scaling
@@ -152,7 +152,7 @@ function onBackdropClick(event: MouseEvent): void {
             <section aria-labelledby="steps-heading">
               <h3
                 id="steps-heading"
-                class="font-display text-lg text-stone-900 dark:text-zinc-100"
+                class="font-display text-lg text-ink dark:text-night-ink"
               >
                 Directions
               </h3>
@@ -160,10 +160,10 @@ function onBackdropClick(event: MouseEvent): void {
                 <li
                   v-for="(step, index) in props.recipe.steps"
                   :key="step.id"
-                  class="flex gap-3 text-sm leading-6 text-stone-700 dark:text-zinc-300"
+                  class="flex gap-3 text-sm leading-6 text-ink-muted dark:text-night-muted"
                 >
                   <span
-                    class="flex size-6 shrink-0 items-center justify-center rounded-full bg-amber-700 text-xs font-bold text-white dark:bg-amber-500 dark:text-zinc-950"
+                    class="flex size-6 shrink-0 items-center justify-center rounded-full bg-accent-strong text-xs font-bold text-white dark:bg-accent-night dark:text-night"
                     aria-hidden="true"
                   >
                     {{ index + 1 }}
@@ -174,7 +174,7 @@ function onBackdropClick(event: MouseEvent): void {
             </section>
 
             <footer
-              class="mt-auto flex flex-wrap items-center gap-2 border-t border-stone-200 pt-4 dark:border-zinc-800"
+              class="mt-auto flex flex-wrap items-center gap-2 border-t border-line pt-4 dark:border-night-line-soft"
               data-print="hide"
             >
               <BaseButton variant="primary" @click="emit('edit')">

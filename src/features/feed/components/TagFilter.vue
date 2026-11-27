@@ -27,11 +27,11 @@ defineEmits<{
       :key="entry.tag"
       type="button"
       :aria-pressed="selected.includes(entry.tag)"
-      class="inline-flex h-11 items-center gap-1.5 rounded-full border px-3.5 text-sm font-medium transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-600 focus-visible:ring-offset-2 focus-visible:ring-offset-stone-50 dark:focus-visible:ring-amber-400 dark:focus-visible:ring-offset-zinc-950"
+      class="inline-flex h-11 items-center gap-1.5 rounded-full border px-3.5 text-sm font-medium transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-surface dark:focus-visible:ring-accent-night dark:focus-visible:ring-offset-night"
       :class="
         selected.includes(entry.tag)
-          ? 'border-amber-700 bg-amber-700 text-white dark:border-amber-500 dark:bg-amber-500 dark:text-zinc-950 dark:shadow-glow'
-          : 'border-stone-300 bg-white text-stone-700 hover:bg-stone-100 dark:border-zinc-700 dark:bg-zinc-800 dark:text-zinc-200 dark:hover:bg-zinc-700'
+          ? 'border-accent-strong bg-accent-strong text-white dark:border-accent-night dark:bg-accent-night dark:text-night dark:shadow-glow'
+          : 'border-line-strong bg-surface text-ink-muted hover:bg-surface-alt dark:border-night-line-strong dark:bg-night-card dark:text-night-ink dark:hover:bg-night-card-hover'
       "
       @click="$emit('toggle', entry.tag)"
     >
